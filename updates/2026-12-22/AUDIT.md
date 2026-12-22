@@ -1,6 +1,7 @@
 # Sell Profit Tools (sellprofittools.com): audit 2026-12-22
 
 Brand name: **Sell Profit Tools** (never "Norvia Tools"). Owner: GBG. Executor: Muse.
+Niche: **online sellers' fee and profit tools only.** No VAT, tax, zakat or other niches on this domain.
 Source code: on Muse's machine; to be pushed to `main` of this repo (task M1).
 
 ## Live status (checked 2026-12-22 by Claude, via live fetch)
@@ -35,8 +36,8 @@ Full file: `keywords_2026-12-22.csv`. Biggest gaps and wins:
 |---|---|---|---|---|
 | invoice generator | UK | 60,500 | **7** | No -> built: `new_tools/invoice-generator/` |
 | invoice generator | US | 450,000 | 65 | No -> same tool |
-| vat calculator | UK | 135,000 | 53 | No -> built: `new_tools/uk-vat-calculator/` |
-| sales tax calculator | US | 90,500 | 48 | No (next batch) |
+| vat calculator | UK | 135,000 | 53 | Off-niche: goes to its own VAT domain, not here |
+| sales tax calculator | US | 90,500 | 48 | Off-niche: tax tools get their own domain |
 | margin calculator | US / UK | 90,500 / 27,100 | 67 / 68 | Yes as profit-margin; retarget title |
 | ebay fee calculator | US | 27,100 | **16** | Yes; easiest big win, fix P1-P4 first here |
 | discount calculator | US | 27,100 | 44 | Yes |
@@ -49,7 +50,6 @@ Full file: `keywords_2026-12-22.csv`. Biggest gaps and wins:
 | File | What | Who |
 |---|---|---|
 | `keywords_2026-12-22.csv` | Demand data | Claude |
-| `new_tools/uk-vat-calculator/index.html` | New tool, tested in Chromium (5 checks) | Claude built, Muse deploys |
 | `new_tools/invoice-generator/index.html` | New tool, tested in Chromium (7 checks) | Claude built, Muse deploys |
 | `seo/tool_page_fixes.md` | Exact H1, title, meta, OG text for 8 tools | Claude wrote, Muse applies |
 | `MUSE_TASKS.md` | Ordered task list with done-checks | Muse |
