@@ -1,0 +1,34 @@
+market;keyword;volume;cpc;kd;site_status
+us;invoice generator;450000;10.4;65;MISSING
+uk;invoice generator;60500;6.1;7;MISSING
+uk;vat calculator;135000;1.53;53;MISSING
+uk;reverse vat calculator;1900;3.38;31;MISSING
+us;sales tax calculator;90500;2.58;48;MISSING
+us;margin calculator;90500;6.41;67;EXISTS as profit-margin-calculator (retarget)
+uk;margin calculator;27100;2.7;68;EXISTS as profit-margin-calculator (retarget)
+us;profit margin calculator;18100;3.59;67;EXISTS
+uk;profit margin calculator;2900;0.89;46;EXISTS
+us;ebay fee calculator;27100;4.22;16;EXISTS
+uk;ebay fee calculator;4400;2.72;32;EXISTS
+us;discount calculator;27100;0;44;EXISTS
+uk;discount calculator;3600;0;50;EXISTS
+us;markup calculator;14800;2.31;29;EXISTS as pricing-markup-calculator (retarget)
+uk;markup calculator;1600;1.46;11;EXISTS as pricing-markup-calculator (retarget)
+us;paypal fee calculator;12100;3.65;47;MISSING
+uk;paypal fee calculator;3600;2.7;25;MISSING
+uk;self employed tax calculator;9900;1.12;34;MISSING (needs accuracy review)
+us;amazon fba calculator;2900;4.06;33;EXISTS
+uk;amazon fba calculator;1000;1.84;51;EXISTS
+us;etsy fee calculator;2400;0.34;23;EXISTS
+uk;etsy fee calculator;590;1.27;14;EXISTS
+us;roas calculator;1300;20.8;20;EXISTS
+uk;roas calculator;590;3.95;16;EXISTS
+us;dimensional weight calculator;1300;1.62;51;EXISTS
+us;stripe fee calculator;1300;3.88;20;MISSING
+us;break even calculator;720;4.1;27;EXISTS
+us;amazon fee calculator;720;4.06;15;EXISTS
+us;landed cost calculator;390;3.07;22;EXISTS
+us;return rate calculator;390;2.31;3;EXISTS
+us;shopify fee calculator;110;2.1;9;MISSING
+us;payhip vs gumroad;110;6.59;11;EXISTS
+us;e-invoicing france;70;5.01;35;EXISTS
