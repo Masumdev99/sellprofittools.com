@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230c2233%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%2335c493%27 font-family=%27sans-serif%27 font-weight=%27bold%27%3E$%3C/text%3E%3C/svg%3E" />
+<title>eBay Fee Calculator 2027: Final Value Fee &amp; Net Profit | Sell Profit Tools</title>
+<meta name="description" content="Work out eBay final value fees, the per-order fee and promoted listing costs, and see what you keep from each sale. Free, no sign-up." />
+<meta property="og:title" content="eBay Fee Calculator 2027: Final Value Fee &amp; Net Profit | Sell Profit Tools" />
+<meta property="og:description" content="Work out eBay final value fees, the per-order fee and promoted listing costs, and see what you keep from each sale. Free, no sign-up." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sell Profit Tools" />
+<meta property="og:url" content="https://sellprofittools.com/tools/ebay-fee-calculator/" />
+<meta property="og:image" content="https://sellprofittools.com/og-image.png" />
+<link rel="canonical" href="https://sellprofittools.com/tools/ebay-fee-calculator/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://sellprofittools.com/og-image.png" />
+<meta name="twitter:title" content="eBay Fee Calculator 2027: Final Value Fee &amp; Net Profit | Sell Profit Tools" />
+<meta name="twitter:description" content="Work out eBay final value fees, the per-order fee and promoted listing costs, and see what you keep from each sale. Free, no sign-up." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "eBay Fee Calculator", "url": "https://sellprofittools.com/tools/ebay-fee-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate eBay final value fees, per-order fees and Promoted Listings fees and your profit per sale."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the fee charged on shipping and tax?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the final value fee applies to the total amount of the sale: item price, shipping you charge, and sales tax eBay collects. This calculator uses price + shipping."}}, {"@type": "Question", "name": "Do Store subscribers pay less?", "acceptedAnswer": {"@type": "Answer", "text": "In most categories, yes — a Basic Store or higher pays 12.7% up to $2,500 (then 2.35% above) instead of 13.6% up to $7,500. Enter your Store rate in the fee field to model it."}}, {"@type": "Question", "name": "What about international sales?", "acceptedAnswer": {"@type": "Answer", "text": "US sellers pay an extra 1.65% international fee on the total sale when the buyer is outside the US, unless the item ships through eBay International Shipping. Add it to the Promoted Listings rate field to estimate it."}}, {"@type": "Question", "name": "How much does eBay take in total on a typical sale?", "acceptedAnswer": {"@type": "Answer", "text": "In most categories without a Store, 13.6% of the total sale plus $0.40 per order ($0.30 on orders of $10 or less) — $14.00 on a $100 total sale. Category, Store level, Promoted Listings and international sales change that."}}, {"@type": "Question", "name": "What about Promoted Listings and insertion fees?", "acceptedAnswer": {"@type": "Answer", "text": "Promoted Listings General charges the ad rate you choose on the total sale when the item sells within 30 days of an ad click. Most sellers also get 250 free listings a month, then pay $0.35 per listing whether it sells or not."}}]}]}
+</script>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#12212e; --muted:#5a6b78;
+  --line:#dbe3ea; --navy:#0c2233; --navy2:#123349; --accent:#0e7c5b; --accent-soft:#e2f2ec;
+  --amber:#b97a0c; --amber-soft:#fdf0d8; --bad:#b3372f; --bad-soft:#fbe7e5;
+  --shadow:0 10px 30px rgba(12,34,51,.10); --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b141c;--surface:#12202d;--surface2:#182a3a;--ink:#e8eff5;--muted:#9db0bf;--line:#24394c;
+  --navy:#081a29;--navy2:#0e2a40;--accent:#35c493;--accent-soft:#12352a;--amber:#e8b34b;--amber-soft:#3a2d10;
+  --bad:#f08a82;--bad-soft:#3d1d1a;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0}
+button,input,select,summary{min-height:40px;font:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* header strip */
+.strip{background:var(--navy);color:#cfe0ec;font-size:.83rem}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:8px;padding-bottom:8px}
+.strip b{color:#fff;font-family:"Sora",sans-serif;letter-spacing:.02em}
+.strip .dot{width:7px;height:7px;border-radius:50%;background:#35c493;display:inline-block;margin-right:6px}
+.strip .right{margin-left:auto;color:#9db8cc}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;padding:44px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 72px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 72px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);font-weight:800;max-width:15em}
+.hero h1 .hl{color:#4fd6a8}
+.hero p.sub{color:#c4d6e4;max-width:44em;margin:14px 0 24px;font-size:1.05rem}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;max-width:760px}
+.searchbox{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:0 14px;color:#12212e}
+.searchbox svg{flex:none}
+.searchbox input{border:0;outline:0;flex:1;min-height:50px;background:transparent;color:#12212e;font-size:1rem;min-width:0}
+.currency{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:0 8px 0 14px;font-size:.9rem}
+.currency select{background:transparent;border:0;color:#fff;font-weight:700;min-height:50px;outline:0}
+.currency select option{color:#12212e}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;color:#c4d6e4;font-size:.92rem}
+.hero-stats b{color:#fff;font-family:"IBM Plex Mono",monospace;font-size:1.05rem;display:block}
+
+/* filters + grid */
+.section{padding:34px 0 8px}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:16px}
+.section-head h2{font-size:1.45rem}
+.section-head p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:600;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#06231a}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:8px;width:100%}
+.card:hover{border-color:var(--accent)}
+.card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.card .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.card h3{font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.card .open{font-weight:700;color:var(--accent);font-size:.92rem}
+.empty{color:var(--muted);padding:22px 0}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin:30px 0 8px;overflow:hidden}
+.calc-head{padding:24px 26px 0}
+.calc-head .tag{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px}
+.calc-head h2{font-size:clamp(1.4rem,3.4vw,2rem);margin:10px 0 6px}
+.calc-head p{margin:0;color:var(--muted);max-width:52em}
+.calc-body{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+@media(max-width:820px){.calc-body{grid-template-columns:1fr}}
+.inputs{padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+@media(max-width:520px){.inputs{grid-template-columns:1fr}}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.inputwrap{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.inputwrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.inputwrap .unit{padding:0 10px;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+.inputwrap input,.inputwrap select{border:0;outline:0;background:transparent;color:var(--ink);width:100%;min-width:0;padding:8px 4px 8px 10px;font-family:"IBM Plex Mono",monospace;font-size:1rem}
+.results{background:var(--surface2);padding:22px 26px;border-left:1px solid var(--line)}
+@media(max-width:820px){.results{border-left:0;border-top:1px solid var(--line)}}
+.results h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.headline{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.headline .big{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;flex:1 1 140px}
+.headline .big span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.headline .big b{font-family:"IBM Plex Mono",monospace;font-size:1.45rem}
+.pos{color:var(--accent)} .neg{color:var(--bad)}
+table.break{width:100%;border-collapse:collapse;font-size:.95rem}
+table.break td{padding:7px 0;border-bottom:1px dashed var(--line)}
+table.break td:last-child{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+table.break tr.total td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;padding-top:10px}
+.verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:.93rem}
+.verdict.good{background:var(--accent-soft)} .verdict.warn{background:var(--amber-soft)} .verdict.bad{background:var(--bad-soft)}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#06231a}}
+.calc-foot{padding:22px 26px 26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+@media(max-width:820px){.calc-foot{grid-template-columns:1fr}}
+.calc-foot h3{font-size:1.05rem;margin-bottom:8px}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:.9rem;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;padding:10px 0;display:flex;align-items:center}
+details p{margin:0 0 12px;color:var(--muted)}
+.seo-box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.seo-box .t{color:#1a56c4;font-size:1.02rem;font-weight:600}
+@media (prefers-color-scheme:dark){.seo-box .t{color:#8ab4f8}}
+.seo-box .u{color:var(--accent);font-size:.85rem;font-family:"IBM Plex Mono",monospace;overflow-wrap:anywhere}
+.seo-box .d{color:var(--muted);font-size:.92rem;margin-top:4px}
+.seo-box .meta{font-size:.78rem;color:var(--muted);margin-top:10px}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.related button{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer}
+.note{font-size:.86rem;color:var(--muted)}
+
+/* checklist + structure */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 8px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{font-size:1.15rem;margin-bottom:6px}
+.panel>p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.check li{display:flex;gap:12px;align-items:flex-start}
+.check .box{flex:none;width:22px;height:22px;border:2px solid var(--accent);border-radius:6px;margin-top:2px}
+.check b{display:block}
+.check span{color:var(--muted);font-size:.92rem}
+.owner{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.urls{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.urls li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.urls code{font-family:"IBM Plex Mono",monospace;color:var(--accent);overflow-wrap:anywhere}
+footer{margin-top:44px;background:var(--navy);color:#b9cfdf;padding:30px 0 40px;font-size:.92rem}
+footer b{color:#fff}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+footer button{background:none;border:0;color:#b9cfdf;cursor:pointer;text-align:left;padding:4px 0;min-height:32px}
+footer button:hover{color:#fff}
+
+/* ad slots (reserved placeholders — no ads in prototype) */
+.adslot{border:1.5px dashed var(--line);border-radius:12px;background:var(--surface2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+  padding:12px 16px;color:var(--muted);overflow:hidden}
+.adslot .ad-label{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.adslot .ad-note{font-size:.82rem;max-width:46em}
+.adslot .ad-size{font-family:"IBM Plex Mono",monospace;font-size:.75rem}
+.ad-header{min-height:110px;margin-top:26px}
+.ad-in-tool{min-height:150px;margin:0 26px 22px}
+.ad-footer{min-height:150px;margin-top:34px}
+@media(max-width:640px){.ad-header{min-height:100px}.ad-in-tool{margin:0 16px 18px;min-height:120px}.ad-footer{min-height:120px}}
+
+/* share buttons */
+.share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.share-row .share-label{font-weight:700;font-size:.9rem;margin-right:2px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;min-height:38px}
+.share-btn:hover{border-color:var(--accent);color:var(--accent)}
+.share-btn svg{flex:none}
+
+/* live product check */
+.checker{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);margin:30px 0 8px;overflow:hidden}
+.checker-head{padding:24px 26px 0}
+.checker-head h2{font-size:clamp(1.4rem,3.4vw,2rem);margin:10px 0 6px}
+.checker-head p{margin:0;color:var(--muted);max-width:54em}
+.manual-note{margin:16px 26px 0;background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.checker-body{display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+@media(max-width:860px){.checker-body{grid-template-columns:1fr}}
+.checker-inputs{padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+@media(max-width:520px){.checker-inputs{grid-template-columns:1fr}}
+.field.wide{grid-column:1/-1}
+.field .textin{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);
+  padding:9px 12px;font-size:.95rem;min-height:44px;overflow-wrap:anywhere}
+.field .textin:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.link-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;border-radius:999px;
+  padding:3px 11px;background:var(--accent-soft);color:var(--accent)}
+.badge.grey{background:var(--surface2);color:var(--muted)}
+.btn.disabled{opacity:.45;pointer-events:none}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.checker-results{background:var(--surface2);padding:22px 26px;border-left:1px solid var(--line)}
+@media(max-width:860px){.checker-results{border-left:0;border-top:1px solid var(--line)}}
+.checker-results h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:12px}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:.93rem;color:var(--muted)}
+.steps b{color:var(--ink)}
+
+/* social preview */
+.preview-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);max-width:520px}
+.preview-img{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;padding:30px 24px;min-height:150px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px}
+.preview-img b{font-family:"Sora",sans-serif;font-size:1.35rem;line-height:1.2}
+.preview-img span{color:#9fd8c2;font-size:.85rem;font-family:"IBM Plex Mono",monospace}
+.preview-meta{padding:14px 16px}
+.preview-meta .u{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.preview-meta .t{font-weight:700;margin:3px 0}
+.preview-meta .d{color:var(--muted);font-size:.92rem;margin:0}
+
+/* visual score bar in results */
+.scorebar{margin:4px 0 16px}
+.scorebar .sb-label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.scorebar .sb-track{height:14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.scorebar .sb-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .35s ease}
+.scorebar .sb-fill.warn{background:var(--amber)} .scorebar .sb-fill.bad{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){.scorebar .sb-fill{transition:none}}
+</style>
+<style>.adslot{display:none!important}:focus-visible{outline:3px solid #0e7c5b;outline-offset:2px}.related a{display:inline-block;margin:4px;padding:10px 14px;border:1px solid var(--line,#dbe3ea);border-radius:999px;text-decoration:none;color:inherit;min-height:44px}</style><meta name="google-adsense-account" content="ca-pub-3205674694887038">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3205674694887038" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64YRGS50BM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-64YRGS50BM');
+</script>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span><b>sellprofittools.com</b></span>
+  <span><span class="dot"></span>Free profit calculators for online sellers</span>
+  <span class="right">Fee presets checked 13 Dec 2026 · estimates only</span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>eBay Fee Calculator</h1>
+  <p class="sub">Enter your item price, shipping charge and costs to see the 13.6% final value fee (most US categories), the $0.30/$0.40 per-order fee and any Promoted Listings fee on one sale — plus your profit and net margin, with the formula and a worked example below. Free, no sign-up, results update as you type.</p>
+  <div class="searchrow">
+    <label class="searchbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6b78" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search tools — try “etsy”, “margin”, “shipping”…" aria-label="Search tools">
+    </label>
+    <label class="currency">Currency
+      <select id="currency" aria-label="Currency">
+        <option value="$">USD $</option><option value="€">EUR €</option><option value="£">GBP £</option>
+      </select>
+    </label>
+  </div>
+  <div class="hero-stats">
+    <span><b>21</b>working calculators</span>
+    <span><b>4</b>marketplaces covered</span>
+    <span><b>0</b>sign-ups or paywalls</span>
+    <span><b>100%</b>of the formula shown</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="adslot ad-header" role="complementary" aria-label="Advertisement placeholder">
+    <span class="ad-label">Advertisement</span>
+    
+    <span class="ad-size">responsive leaderboard · space reserved so the page never jumps</span>
+  </div>
+
+  <section class="calc" id="calc" aria-live="polite"></section>
+
+  <section class="section" aria-label="eBay fee formula and example">
+    <div class="panel">
+      <h2>How eBay fees are calculated</h2>
+      <p>On ebay.com, most categories without a Store pay a <strong>13.6% final value fee</strong> on the total amount of the sale up to $7,500 per item, then 2.35% on the portion above that. The total is not just the item price — it includes shipping you charge the buyer and sales tax eBay collects, so “free shipping” does not avoid the fee. On top sits a <strong>per-order fee</strong> of $0.30 on orders of $10 or less and $0.40 above $10. A Basic Store or higher pays 12.7% in most categories up to $2,500, then 2.35%. Some categories differ — books, movies and music pay 15.3%, for example — and two add-ons can stack on top: <strong>Promoted Listings</strong> at the ad rate you choose, and a 1.65% <strong>international fee</strong> for US sellers when the buyer is outside the US and the item does not ship through eBay International Shipping.</p>
+      <div class="formula">Total sale = item price + shipping charged (+ sales tax eBay collects)<br>eBay fees = final value fee % × total sale + $0.30/$0.40 per-order fee + Promoted Listings % × total sale<br>Profit per sale = total sale − eBay fees − item cost − your actual shipping cost</div>
+      <h3 style="margin-top:20px">Worked example</h3>
+      <p>With the example values in the calculator above — a $49.99 item, $6.99 shipping charged, $22.00 item cost and $7.50 actual shipping, at 13.6% with no promotion — the total sale is $56.98. The final value fee is $7.75 and the per-order fee is $0.40, so eBay takes <strong>$8.15 (14.3% of the sale)</strong>. After your costs, profit is <strong>$19.33 per sale</strong>, a <strong>33.9% net margin</strong>. Promote that listing at 5% and eBay takes another $2.85, cutting profit to $16.48 — set your ad rate only after checking this maths. Change any input above and every line updates.</p>
+      <h3 style="margin-top:20px">Price it properly, then compare</h3>
+      <p>Work backwards from cost and a target margin with the <a href="/tools/pricing-markup-calculator/">pricing &amp; markup calculator</a>, check the result with the <a href="/tools/profit-margin-calculator/">profit margin calculator</a>, see what the same product nets elsewhere with the <a href="/tools/marketplace-fee-comparison/">marketplace fee comparison</a>, and protect the margin from returns with the <a href="/tools/return-rate-calculator/">return rate calculator</a>. Fee presets checked 16 December 2026 against eBay's published US selling-fee pages; confirm your category and Store rate in your eBay seller dashboard before pricing.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="checker" id="product-check" aria-label="Live product check">
+    <div class="checker-head">
+      <span class="badge">Live product check</span>
+      <h2>Check a product link before you buy or list</h2>
+      <p>Paste an Amazon, eBay, Etsy or Shopify product link, open it, type in the price you see plus your cost — the profit verdict updates instantly as you type.</p>
+    </div>
+    <div class="manual-note"><b>Manual check, by design:</b> marketplaces block automatic price scraping and their terms forbid it, so this tool never fetches a price for you. You open the link and enter the numbers you see — it does the maths live. That keeps the check accurate and within the rules.</div>
+    <div class="checker-body">
+      <div class="checker-inputs">
+        <div class="field wide">
+          <label for="pc-link">Product link</label>
+          <input class="textin" id="pc-link" type="url" inputmode="url" placeholder="Paste the product URL — amazon…, ebay…, etsy…, your-store.myshopify.com…" autocomplete="off">
+          <div class="link-actions">
+            <span class="badge grey" id="pc-market">No link yet</span>
+            <a class="btn primary disabled" id="pc-open" href="#" target="_blank" rel="noopener noreferrer">Open product page ↗</a>
+            <button class="btn" id="pc-fee-btn" type="button">Apply typical fee</button>
+          </div>
+          <div class="hint" id="pc-link-hint">The marketplace is detected from the link so the typical fee can be applied in one tap.</div>
+        </div>
+        <div class="field wide">
+          <label for="pc-title">Product title (copy it from the product page)</label>
+          <input class="textin" id="pc-title" type="text" placeholder="e.g. Dyson V15 Detect Absolute — complete kit" autocomplete="off">
+          <div class="link-actions"><button class="btn" id="pc-copy-title" type="button">Copy title</button></div>
+        </div>
+        <div class="field"><label for="pc-price">Selling price you see</label>
+          <div class="inputwrap"><input id="pc-price" type="number" inputmode="decimal" step="any" min="0" value="299"><span class="unit curSym">$</span></div></div>
+        <div class="field"><label for="pc-cost">Your cost to buy / make it</label>
+          <div class="inputwrap"><input id="pc-cost" type="number" inputmode="decimal" step="any" min="0" value="179"><span class="unit curSym">$</span></div></div>
+        <div class="field"><label for="pc-ship-charged">Shipping charged to buyer</label>
+          <div class="inputwrap"><input id="pc-ship-charged" type="number" inputmode="decimal" step="any" min="0" value="0"><span class="unit curSym">$</span></div></div>
+        <div class="field"><label for="pc-ship-cost">Your shipping cost</label>
+          <div class="inputwrap"><input id="pc-ship-cost" type="number" inputmode="decimal" step="any" min="0" value="12"><span class="unit curSym">$</span></div></div>
+        <div class="field"><label for="pc-fee">Marketplace / payment fee</label>
+          <div class="inputwrap"><input id="pc-fee" type="number" inputmode="decimal" step="any" min="0" value="13.6"><span class="unit">%</span></div>
+          <div class="hint">Typical: Amazon ≈15% · eBay 13.6% · Etsy ≈9.5% all-in · Shopify ≈2.9%</div></div>
+        <div class="field"><label for="pc-other">Ads &amp; other cost per sale</label>
+          <div class="inputwrap"><input id="pc-other" type="number" inputmode="decimal" step="any" min="0" value="0"><span class="unit curSym">$</span></div></div>
+      </div>
+      <div class="checker-results">
+        <h3>Live verdict</h3>
+        <ol class="steps">
+          <li><b>1.</b> Paste the link and open the product page.</li>
+          <li><b>2.</b> Type the price you see and your cost.</li>
+          <li><b>3.</b> Read the verdict — then copy or share the check.</li>
+        </ol>
+        <div class="headline" id="pc-head"></div>
+        <div id="pc-bar"></div>
+        <table class="break" id="pc-rows"></table>
+        <div class="verdict" id="pc-verdict"></div>
+        <div class="result-actions">
+          <button class="btn primary" id="pc-copy" type="button">Copy check summary</button>
+        </div>
+        <div class="share-row" id="pc-share"></div>
+        <p class="note" style="margin-top:12px">Estimate from the numbers you enter. Confirm the live price, condition, battery/serial (for used goods) and current fees on the product page before buying.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="About the numbers">
+    <div class="panel">
+      <h3>How to read these numbers</h3>
+      <p style="margin-bottom:0">Marketplace fees change by category, country, account type and promotions. Presets here reflect commonly published rates checked on <b>12 December 2026</b> (Amazon referral ≈15% most categories, Etsy 6.5% transaction + payment processing, eBay 13.6% final value fee in most US categories) and every rate is editable in the calculator. Always confirm the current fee in your own seller dashboard before pricing a product. Results are planning estimates, not financial or tax advice.</p>
+    </div>
+  </section>
+  <div class="adslot ad-footer" role="complementary" aria-label="Advertisement placeholder">
+    <span class="ad-label">Advertisement</span>
+    
+    <span class="ad-size">responsive · space reserved so the page never jumps</span>
+  </div>
+  <section class="section" aria-label="Related tools">
+    <div class="section-head"><h2>Related tools</h2><p id="count"></p></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No tool matches that search. Try “fee”, “profit” or “cost”.</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="cols">
+  <div><b>Sell Profit Tools</b><p style="margin:8px 0 0">Profit calculators for online sellers. Know your real profit before you list.</p></div>
+  <div><b>Marketplace fees</b><ul id="foot1"></ul></div>
+  <div><b>Pricing &amp; growth</b><ul id="foot2"></ul></div>
+</div></div><nav style="margin-top:12px"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></nav></footer>
+
+<script>
+var CUR = "$";
+function m(n){ if(!isFinite(n)) return "—"; var s=n<0?"−":""; return s+CUR+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function pc(n,d){ if(!isFinite(n)) return "—"; return n.toFixed(d==null?1:d)+"%"; }
+function num(n,d){ if(!isFinite(n)) return "—"; return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+
+var TOOLS = [
+{ id:"amazon", slug:"amazon-fba-fee-calculator", cat:"Marketplace fees", name:"Amazon Fee & Profit Calculator",
+  desc:"Referral fee, FBA fulfilment, product cost and ads — your true profit per unit on Amazon.",
+  seoT:"Amazon FBA Fee Calculator — Profit Per Unit | Sell Profit Tools",
+  seoD:"Calculate Amazon referral fees, FBA fulfilment costs and your real profit per unit. Free calculator with full fee breakdown for sellers.",
+  inputs:[
+    ["price","Selling price","cur",29.99,"Price the buyer pays for the item"],
+    ["shipCharged","Shipping charged to buyer","cur",0,"Usually 0 with FBA / Prime"],
+    ["cost","Product cost per unit","cur",9.50,"Including packaging"],
+    ["inbound","Inbound shipping per unit","cur",1.20,"Freight to Amazon, divided by units"],
+    ["referral","Referral fee","%",15,"≈15% most categories, 8% electronics (checked Dec 2026)"],
+    ["fba","FBA fulfilment fee","cur",4.25,"Depends on size tier & weight — check your product"],
+    ["other","Storage & other per unit","cur",0.40,"Storage, prep, returns allowance"],
+    ["ads","Ad cost per unit","cur",2.00,"PPC spend ÷ units sold"]
+  ],
+  formula:"Referral fee = max(0.30, (price + shipping charged) × referral %)\nProfit = price + shipping charged − referral − FBA − product − inbound − other − ads",
+  faqs:[
+    ["What referral fee does Amazon charge?","Around 15% of the total sale price in most categories, about 8% for electronics and computers, higher for jewellery (20%) and clothing above certain prices. There is typically a $0.30 minimum per item. Rates checked December 2026 — confirm your category in Seller Central."],
+    ["Does this include the Professional account fee?","No. The $39.99/month Professional plan (or $0.99 per item on Individual) is a fixed cost — divide it by your monthly units and add it under “Storage & other” if you want it per unit."],
+    ["What margin should I aim for on Amazon?","Many sellers target at least 20–30% net margin after ads to absorb returns, storage increases and price competition. Below ~10% is fragile."]
+  ],
+  calc:function(v){
+    var rev=v.price+v.shipCharged, ref=Math.max(0.30, rev*v.referral/100);
+    var costs=v.cost+v.inbound+v.fba+v.other+v.ads+ref, profit=rev-costs;
+    var be=(v.cost+v.inbound+v.fba+v.other+v.ads)/(1-v.referral/100)-v.shipCharged;
+    return {head:[["Profit per unit",m(profit),profit>=0],["Net margin",pc(rev?profit/rev*100:0),profit>=0]],
+      rows:[["Revenue (price + shipping)",m(rev)],["Referral fee ("+pc(v.referral,0)+")","−"+m(ref)],["FBA fulfilment fee","−"+m(v.fba)],
+        ["Product cost","−"+m(v.cost)],["Inbound shipping","−"+m(v.inbound)],["Storage & other","−"+m(v.other)],["Ad cost","−"+m(v.ads)],
+        ["Profit per unit",m(profit),"total"],["ROI on product + inbound cost",pc((v.cost+v.inbound)?profit/(v.cost+v.inbound)*100:0)],
+        ["Break-even selling price",m(be)]],
+      verdict: profit<0?["bad","This product loses money at this price. Raise the price, cut ad spend, or renegotiate the product cost before ordering more."]
+        : (rev&&profit/rev<0.15)?["warn","Thin margin — under 15%. One return or a storage fee increase can wipe it out. Test a higher price."]
+        :["good","Healthy margin for Amazon. Protect it: watch storage fees and ad cost per unit as you scale."]};
+  }},
+
+{ id:"etsy", slug:"etsy-fee-calculator", cat:"Marketplace fees", name:"Etsy Fee Calculator",
+  desc:"Listing, transaction and payment-processing fees stacked on one order — see what Etsy really takes.",
+  seoT:"Etsy Fee Calculator — What Etsy Takes Per Sale | Sell Profit Tools",
+  seoD:"Work out Etsy listing, 6.5% transaction and payment processing fees, plus your profit per order. Free calculator for Etsy sellers.",
+  inputs:[
+    ["price","Item price","cur",34.00,"Displayed price for the order"],
+    ["shipCharged","Shipping charged to buyer","cur",4.95,"Etsy fees apply to this too"],
+    ["cost","Product / materials cost","cur",11.00,"Per order"],
+    ["shipCost","Your actual shipping cost","cur",5.40,"Postage + packaging"],
+    ["txn","Transaction fee","%",6.5,"6.5% of price + shipping (checked Dec 2026)"],
+    ["proc","Payment processing","%",3,"US example 3% + 0.25; varies by country"],
+    ["procFlat","Processing flat fee","cur",0.25,"Per order"],
+    ["offsite","Offsite Ads fee","%",0,"12–15% only if the sale came from Offsite Ads"]
+  ],
+  formula:"Etsy fees = 0.20 listing + (price + shipping) × (transaction % + processing % + offsite %) + flat fee\nProfit = price + shipping charged − fees − product cost − actual shipping",
+  faqs:[
+    ["Why are fees charged on shipping?","Etsy's 6.5% transaction fee applies to the total order amount including shipping and gift wrap you charge. “Free shipping” does not avoid the fee — it just moves it into the price."],
+    ["What is the $0.20 listing fee?","Each listing costs $0.20 for four months, and multi-quantity listings renew on each sale — so budget roughly $0.20 per unit sold."],
+    ["Do fees differ outside the US?","Yes. Payment processing percentages, regulatory operating fees (e.g. France, UK) and VAT on fees vary by seller country. Adjust the percentages above to your country."]
+  ],
+  calc:function(v){
+    var rev=v.price+v.shipCharged, txn=rev*v.txn/100, proc=rev*v.proc/100+v.procFlat, off=rev*v.offsite/100, listing=0.20;
+    var fees=txn+proc+off+listing, profit=rev-fees-v.cost-v.shipCost;
+    return {head:[["Profit per order",m(profit),profit>=0],["Etsy takes",m(fees)+" ("+pc(rev?fees/rev*100:0)+")",null]],
+      rows:[["Order total (price + shipping)",m(rev)],["Transaction fee ("+pc(v.txn)+")","−"+m(txn)],
+        ["Payment processing","−"+m(proc)],["Listing fee","−"+m(listing)],["Offsite Ads fee","−"+m(off)],
+        ["Product / materials","−"+m(v.cost)],["Your shipping cost","−"+m(v.shipCost)],
+        ["Profit per order",m(profit),"total"],["Net margin",pc(rev?profit/rev*100:0)]],
+      verdict: profit<0?["bad","You lose money on this order. Raise the price or shipping charge — remember Etsy fees apply to both."]
+        : (rev&&profit/rev<0.2)?["warn","Margin under 20%. Offsite Ads (12–15%) on some orders would erase most of it — price with that in mind."]
+        :["good","Solid Etsy margin. Keep an eye on the share of orders coming through Offsite Ads."]};
+  }},
+
+{ id:"ebay", slug:"ebay-fee-calculator", cat:"Marketplace fees", name:"eBay Fee Calculator",
+  desc:"Final value fee, per-order fee and promoted listings — your net proceeds from an eBay sale.",
+  seoT:"eBay Fee Calculator — Final Value Fees & Profit | Sell Profit Tools",
+  seoD:"Calculate eBay final value fees (13.6% in most categories), per-order fees and your profit per sale. Free calculator for eBay sellers.",
+  inputs:[
+    ["price","Item price","cur",49.99,"Winning bid / Buy It Now price"],
+    ["shipCharged","Shipping charged to buyer","cur",6.99,"Fees apply to this too"],
+    ["cost","Your cost of the item","cur",22.00,"What you paid for it"],
+    ["shipCost","Your actual shipping cost","cur",7.50,"Postage + packaging"],
+    ["fvf","Final value fee","%",13.6,"13.6% most US categories (checked Dec 2026)"],
+    ["promoted","Promoted Listings rate","%",0,"Your chosen ad rate — only on promoted sales (add 1.65% here for international)"]
+  ],
+  formula:"Final value fee = rate × (price + shipping) up to 7,500, then 2.35% above\nPer-order fee = 0.30 (orders ≤ 10) or 0.40 (orders > 10)\nProfit = price + shipping − fees − item cost − actual shipping",
+  faqs:[
+    ["Is the fee charged on shipping and tax?","Yes — the final value fee applies to the total amount of the sale: item price, shipping you charge, and sales tax eBay collects. This calculator uses price + shipping."],
+    ["Do Store subscribers pay less?","In most categories, yes — a Basic Store or higher pays 12.7% up to $2,500 (then 2.35% above) instead of 13.6% up to $7,500. Enter your Store rate in the fee field to model it."],
+    ["What about international sales?","US sellers pay an extra 1.65% international fee on the total sale when the buyer is outside the US, unless the item ships through eBay International Shipping. Add it to the Promoted Listings rate field to estimate it."],
+    ["How much does eBay take in total on a typical sale?","In most categories without a Store, 13.6% of the total sale plus $0.40 per order ($0.30 on orders of $10 or less) — $14.00 on a $100 total sale. Category, Store level, Promoted Listings and international sales change that."],
+    ["What about Promoted Listings and insertion fees?","Promoted Listings General charges the ad rate you choose on the total sale when the item sells within 30 days of an ad click. Most sellers also get 250 free listings a month, then pay $0.35 per listing whether it sells or not."]
+  ],
+  calc:function(v){
+    var rev=v.price+v.shipCharged;
+    var fvf=Math.min(rev,7500)*v.fvf/100+Math.max(0,rev-7500)*2.35/100;
+    var per=rev<=10?0.30:0.40, promo=rev*v.promoted/100, fees=fvf+per+promo;
+    var profit=rev-fees-v.cost-v.shipCost;
+    return {head:[["Profit per sale",m(profit),profit>=0],["eBay takes",m(fees)+" ("+pc(rev?fees/rev*100:0)+")",null]],
+      rows:[["Total sale (price + shipping)",m(rev)],["Final value fee ("+pc(v.fvf)+")","−"+m(fvf)],
+        ["Per-order fee","−"+m(per)],["Promoted Listings fee","−"+m(promo)],
+        ["Item cost","−"+m(v.cost)],["Your shipping cost","−"+m(v.shipCost)],
+        ["Profit per sale",m(profit),"total"],["Net margin",pc(rev?profit/rev*100:0)]],
+      verdict: profit<0?["bad","This sale loses money after fees. eBay's percentage on price + shipping is the usual culprit — reprice before relisting."]
+        : (rev&&profit/rev<0.15)?["warn","Thin margin under 15%. A return with buyer-paid shipping disputes can turn this negative."]
+        :["good","Healthy eBay margin. If volume grows, compare a Store subscription's lower fee rate."]};
+  }},
+
+{ id:"margin", slug:"profit-margin-calculator", cat:"Pricing & profit", name:"Profit Margin Calculator",
+  desc:"Gross and net margin, markup and profit from revenue and costs — the core seller metric.",
+  seoT:"Profit Margin Calculator — Gross, Net & Markup | Sell Profit Tools",
+  seoD:"Calculate gross margin, net margin, markup and profit from revenue and costs. Free profit margin calculator for online sellers.",
+  inputs:[
+    ["revenue","Revenue","cur",1000,"Total sales for the period / product"],
+    ["cogs","Cost of goods sold","cur",520,"Product + inbound freight"],
+    ["other","Other costs","cur",210,"Fees, shipping, ads, packaging"]
+  ],
+  formula:"Gross profit = revenue − COGS · Gross margin = gross profit ÷ revenue\nNet profit = revenue − COGS − other costs · Markup = gross profit ÷ COGS",
+  faqs:[
+    ["Margin vs markup — what is the difference?","Margin is profit as a share of the selling price; markup is profit as a share of cost. A 50% markup is only a 33% margin. Pricing with markup while thinking margin is the classic seller mistake."],
+    ["What is a good net margin for e-commerce?","It varies by category, but many healthy small stores run 10–25% net after all costs. Under 5% leaves almost no room for returns or ad increases."],
+    ["What should “other costs” include?","Marketplace and payment fees, outbound shipping, advertising, packaging, software and returns — everything except the product itself."]
+  ],
+  calc:function(v){
+    var gross=v.revenue-v.cogs, net=gross-v.other;
+    return {head:[["Net profit",m(net),net>=0],["Net margin",pc(v.revenue?net/v.revenue*100:0),net>=0]],
+      rows:[["Revenue",m(v.revenue)],["Cost of goods sold","−"+m(v.cogs)],["Gross profit",m(gross)],
+        ["Gross margin",pc(v.revenue?gross/v.revenue*100:0)],["Markup on cost",pc(v.cogs?gross/v.cogs*100:0)],
+        ["Other costs","−"+m(v.other)],["Net profit",m(net),"total"]],
+      verdict: net<0?["bad","Costs exceed revenue. Find the biggest line — usually COGS or ads — before chasing more sales volume."]
+        : (v.revenue&&net/v.revenue<0.1)?["warn","Net margin under 10%. Workable at high volume, risky at low volume."]
+        :["good","Healthy net margin. Reinvest part of it into the products with the best margin, not just the best sales."]};
+  }},
+
+{ id:"landed", slug:"import-landed-cost-calculator", cat:"Import & shipping", name:"Import Landed Cost Calculator",
+  desc:"Freight, duty, tax and brokerage spread over your units — the true cost of imported stock.",
+  seoT:"Import Landed Cost Calculator — Duty, Freight & Tax | Sell Profit Tools",
+  seoD:"Calculate the true landed cost per unit including freight, import duty, tax and brokerage. Free calculator for importers and Amazon sellers.",
+  inputs:[
+    ["unit","Unit cost (supplier price)","cur",4.20,"Per unit, ex-works / FOB"],
+    ["qty","Quantity (units)","#",1000,"Units in the shipment"],
+    ["freight","Total freight","cur",850,"Sea / air freight for the shipment"],
+    ["insurance","Insurance","cur",60,"Cargo insurance for the shipment"],
+    ["duty","Import duty","%",6,"Depends on HS code & country"],
+    ["tax","Import VAT / tax","%",20,"Often reclaimable if VAT-registered"],
+    ["broker","Brokerage & port fees","cur",220,"Customs broker, handling, delivery"],
+    ["sell","Planned selling price","cur",19.99,"To check the margin it leaves"]
+  ],
+  formula:"Customs value ≈ goods + freight + insurance\nDuty = customs value × duty % · Tax = (customs value + duty) × tax %\nLanded cost / unit = (goods + freight + insurance + duty + tax + brokerage) ÷ units",
+  faqs:[
+    ["Is import VAT a real cost?","If you are VAT-registered in the destination country, import VAT is usually reclaimable, so it affects cash flow more than profit. If you are not registered, it is a real cost — this calculator includes it; set it to 0 to see the reclaimable view."],
+    ["How do I find my duty rate?","Duty depends on the product's HS code and origin/destination pair. Check your customs authority's tariff database or ask your freight forwarder before ordering."],
+    ["What else belongs in landed cost?","Inspection fees, warehousing, Amazon inbound placement, currency conversion losses and a defect allowance. Add them to brokerage & fees to be safe."]
+  ],
+  calc:function(v){
+    var goods=v.unit*v.qty, customs=goods+v.freight+v.insurance, duty=customs*v.duty/100;
+    var tax=(customs+duty)*v.tax/100, total=customs+duty+tax+v.broker;
+    var per=v.qty?total/v.qty:0, gross=v.sell-per;
+    return {head:[["Landed cost / unit",m(per),null],["Gross profit / unit at "+m(v.sell),m(gross),gross>=0]],
+      rows:[["Goods ("+num(v.qty)+" × "+m(v.unit)+")",m(goods)],["Freight + insurance",m(v.freight+v.insurance)],
+        ["Import duty ("+pc(v.duty,0)+")",m(duty)],["Import tax ("+pc(v.tax,0)+")",m(tax)],
+        ["Brokerage & port fees",m(v.broker)],["Total landed cost",m(total),"total"],
+        ["Landed cost per unit",m(per)],["Markup needed to reach selling price",pc(per?gross/per*100:0)],
+        ["Gross margin at selling price",pc(v.sell?gross/v.sell*100:0)]],
+      verdict: gross<0?["bad","Landed cost is above your selling price before marketplace fees. Renegotiate, ship more per carton, or raise the price."]
+        : (v.sell&&gross/v.sell<0.4)?["warn","Gross margin under 40% before marketplace fees and ads — tight for imported private-label products."]
+        :["good","Workable landed cost. Now run the selling price through the Amazon/Etsy/eBay calculator to check net margin."]};
+  }},
+
+{ id:"breakeven", slug:"break-even-calculator", cat:"Pricing & profit", name:"Break-Even Calculator",
+  desc:"How many units you must sell each month to cover fixed costs — and what that means per day.",
+  seoT:"Break-Even Calculator — Units Needed to Cover Costs | Sell Profit Tools",
+  seoD:"Calculate how many units you need to sell to break even, from fixed costs, price and variable cost. Free break-even calculator for sellers.",
+  inputs:[
+    ["fixed","Fixed costs per month","cur",1200,"Rent, software, subscriptions, salaries"],
+    ["price","Selling price per unit","cur",24.99,"Average order value per unit"],
+    ["variable","Variable cost per unit","cur",11.50,"Product + shipping + packaging"],
+    ["fee","Marketplace / payment fees","%",15,"Percentage of price taken by fees"]
+  ],
+  formula:"Contribution per unit = price × (1 − fee %) − variable cost\nBreak-even units = fixed costs ÷ contribution per unit",
+  faqs:[
+    ["What counts as a fixed cost?","Costs you pay even with zero sales: rent, software, subscriptions, insurance, base salaries, loan payments. Product and shipping are variable — they scale with each sale."],
+    ["Why include marketplace fees as a percentage?","Because they scale with price, they shrink the contribution of every unit. Ignoring them understates break-even volume by a lot on Amazon/eBay."],
+    ["What if contribution is negative?","Then every sale loses money and no volume fixes it. Raise price or cut variable cost first."]
+  ],
+  calc:function(v){
+    var contrib=v.price*(1-v.fee/100)-v.variable;
+    var units=contrib>0?v.fixed/contrib:Infinity;
+    return {head:[["Break-even units / month",isFinite(units)?num(Math.ceil(units)):"Never",contrib>0],
+        ["Contribution / unit",m(contrib),contrib>0]],
+      rows:[["Price after fees ("+pc(v.fee,0)+")",m(v.price*(1-v.fee/100))],["Variable cost per unit","−"+m(v.variable)],
+        ["Contribution per unit",m(contrib)],["Fixed costs per month",m(v.fixed)],
+        ["Break-even units per month",isFinite(units)?num(Math.ceil(units)):"—","total"],
+        ["Break-even units per day",isFinite(units)?num(units/30,1):"—"],
+        ["Break-even revenue per month",isFinite(units)?m(Math.ceil(units)*v.price):"—"]],
+      verdict: contrib<=0?["bad","Each sale loses money before fixed costs. Volume cannot fix this — reprice or cut variable cost."]
+        :["good","Sell past "+num(Math.ceil(units))+" units a month and every extra unit adds "+m(contrib)+" toward profit."]};
+  }},
+
+{ id:"roas", slug:"roas-calculator", cat:"Ads & growth", name:"ROAS Calculator",
+  desc:"Return on ad spend, cost per order and the break-even ROAS your margin actually requires.",
+  seoT:"ROAS Calculator — Return on Ad Spend & Break-Even ROAS | Sell Profit Tools",
+  seoD:"Calculate ROAS, cost per order and break-even ROAS from ad spend, revenue and margin. Free ROAS calculator for e-commerce advertisers.",
+  inputs:[
+    ["spend","Ad spend","cur",500,"For the period"],
+    ["revenue","Revenue from ads","cur",2100,"Attributed sales value"],
+    ["orders","Orders from ads","#",84,"Attributed orders"],
+    ["margin","Gross margin","%",45,"Before ad spend"]
+  ],
+  formula:"ROAS = revenue ÷ ad spend · Break-even ROAS = 1 ÷ gross margin\nProfit after ads = revenue × margin − ad spend",
+  faqs:[
+    ["What is a good ROAS?","Only relative to your margin. At 45% gross margin, break-even ROAS is about 2.2 — anything above profits, below loses. A “good” 4.0 ROAS still loses money at 20% margin."],
+    ["ROAS vs ROI?","ROAS compares revenue to ad spend; ROI compares profit to cost. This calculator shows both so a high ROAS cannot hide a loss."],
+    ["Which revenue should I use?","Use revenue attributed to the ads in the same period, ideally from your ad platform matched against store orders. Watch attribution windows — platforms over-claim."]
+  ],
+  calc:function(v){
+    var roas=v.spend?v.revenue/v.spend:0, be=v.margin?100/v.margin:Infinity;
+    var profit=v.revenue*v.margin/100-v.spend;
+    return {head:[["ROAS",num(roas,2)+"×",profit>=0],["Profit after ads",m(profit),profit>=0]],
+      rows:[["Ad spend",m(v.spend)],["Revenue from ads",m(v.revenue)],["ROAS",num(roas,2)+"×"],
+        ["Break-even ROAS at "+pc(v.margin,0)+" margin",isFinite(be)?num(be,2)+"×":"—"],
+        ["Cost per order",m(v.orders?v.spend/v.orders:0)],["Average order value",m(v.orders?v.revenue/v.orders:0)],
+        ["Gross profit before ads",m(v.revenue*v.margin/100)],["Profit after ads",m(profit),"total"]],
+      verdict: profit<0?["bad","Ads are losing money at this margin: ROAS "+num(roas,2)+"× is below the "+num(be,2)+"× break-even. Cut spend, raise price, or improve conversion."]
+        :["good","Ads are profitable: ROAS "+num(roas,2)+"× beats the "+num(be,2)+"× break-even for your margin. Scale carefully and watch it weekly."]};
+  }},
+
+{ id:"pricing", slug:"pricing-markup-calculator", cat:"Pricing & profit", name:"Pricing & Markup Calculator",
+  desc:"Work backwards from cost and target margin to the price you should actually list at.",
+  seoT:"Pricing Calculator — Price From Cost & Target Margin | Sell Profit Tools",
+  seoD:"Calculate the selling price you need from product cost, marketplace fees and target margin. Free pricing and markup calculator for sellers.",
+  inputs:[
+    ["cost","Total cost per unit","cur",12.00,"Landed cost + packaging"],
+    ["ship","Shipping cost to cover","cur",4.50,"If you offer free shipping"],
+    ["fee","Marketplace / payment fees","%",15,"Percentage of final price"],
+    ["margin","Target net margin","%",25,"Profit as % of final price"]
+  ],
+  formula:"Price = (cost + shipping) ÷ (1 − fee % − target margin %)\nMarkup = (price − cost) ÷ cost",
+  faqs:[
+    ["Why not just add a markup?","Because fees and margin are percentages of the final price, not of cost. Adding 50% to cost and then paying 15% fees leaves far less than 50% — this formula solves it exactly."],
+    ["What target margin should I set?","Enough to cover ads, returns and fixed costs. Many marketplace sellers price for 20–30% net margin before ads, then check with the fee calculators."],
+    ["What if fees + margin reach 100%?","No price can deliver it — the denominator hits zero. Lower the target or the fee channel."]
+  ],
+  calc:function(v){
+    var denom=1-v.fee/100-v.margin/100, price=denom>0?(v.cost+v.ship)/denom:Infinity;
+    var profit=isFinite(price)?price*v.margin/100:0;
+    return {head:[["List price",isFinite(price)?m(price):"Impossible",denom>0],["Profit per unit",m(profit),denom>0]],
+      rows:[["Cost + shipping to cover",m(v.cost+v.ship)],["Fees at list price ("+pc(v.fee,0)+")",isFinite(price)?"−"+m(price*v.fee/100):"—"],
+        ["Profit at target margin ("+pc(v.margin,0)+")",m(profit)],["List price",isFinite(price)?m(price):"—","total"],
+        ["Markup on total cost",isFinite(price)&&(v.cost+v.ship)?pc((price-(v.cost+v.ship))/(v.cost+v.ship)*100):"—"],
+        ["Price if you also want a sale later (−20% promo)",isFinite(price)?m(price/0.8):"—"]],
+      verdict: denom<=0?["bad","Fees plus target margin exceed 100% of price — no list price can deliver that. Lower one of them."]
+        :["good","List at "+m(price)+" to keep "+pc(v.margin,0)+" after "+pc(v.fee,0)+" fees. The promo row shows the pre-discount price if you plan 20%-off sales."]};
+  }},
+
+{ id:"discount", slug:"discount-calculator", cat:"Pricing & profit", name:"Discount Calculator",
+  desc:"Sale price, margin after discount, and how much extra volume a promotion must bring to pay off.",
+  seoT:"Discount Calculator — Sale Price & Margin After Discount | Sell Profit Tools",
+  seoD:"Calculate sale price, savings and profit margin after a discount, plus the extra volume needed to break even. Free discount calculator.",
+  inputs:[
+    ["price","Original price","cur",59.99,"Before discount"],
+    ["off","Discount","%",25,"Percentage off"],
+    ["cost","Cost per unit","cur",24.00,"Landed cost + fees allowance"],
+    ["qty","Units sold","#",100,"At the discounted price"]
+  ],
+  formula:"Sale price = price × (1 − discount %)\nExtra volume needed = profit/unit before ÷ profit/unit after − 1",
+  faqs:[
+    ["Why does a 25% discount need so much more volume?","Because the discount comes straight out of profit, not cost. If profit was 40% of price, a 25% discount cuts profit per unit by over 60%."],
+    ["Should fees be in the cost?","Yes — include marketplace/payment fees in cost per unit (as an amount at the sale price) for a realistic margin after discount."],
+    ["When is a discount still worth it?","Clearing slow stock, winning repeat customers, or lifting basket size. Run the volume number first so it is a decision, not a hope."]
+  ],
+  calc:function(v){
+    var sale=v.price*(1-v.off/100), pBefore=v.price-v.cost, pAfter=sale-v.cost;
+    var extra=pAfter>0?(pBefore/pAfter-1)*100:Infinity;
+    return {head:[["Sale price",m(sale),null],["Profit / unit after",m(pAfter),pAfter>=0]],
+      rows:[["Original price",m(v.price)],["Customer saves",m(v.price-sale)],["Sale price",m(sale)],
+        ["Profit per unit before",m(pBefore)],["Profit per unit after",m(pAfter)],
+        ["Margin after discount",pc(sale?pAfter/sale*100:0)],
+        ["Total profit on "+num(v.qty)+" units",m(pAfter*v.qty),"total"],
+        ["Extra volume needed to match profit",isFinite(extra)?pc(extra,0)+" more units":"Impossible — sells at a loss"]],
+      verdict: pAfter<0?["bad","The discounted price is below cost. Only run this to clear stock you must move."]
+        :["warn","This discount needs about "+pc(extra,0)+" more units just to make the same total profit. Make sure the promotion can realistically deliver that."]};
+  }},
+
+{ id:"dimweight", slug:"dimensional-weight-calculator", cat:"Import & shipping", name:"Shipping & Dimensional Weight Calculator",
+  desc:"Billable weight from box size vs actual weight — what carriers really charge you for.",
+  seoT:"Dimensional Weight Calculator — Billable Shipping Weight | Sell Profit Tools",
+  seoD:"Calculate dimensional (volumetric) weight and billable shipping weight from package dimensions. Free calculator for e-commerce sellers.",
+  inputs:[
+    ["len","Length","cm",40,"Longest side"],
+    ["wid","Width","cm",30,""],
+    ["hei","Height","cm",20,""],
+    ["actual","Actual weight","kg",2.4,"On the scale, packed"],
+    ["divisor","Divisor","#",5000,"5000 common (cm/kg); 6000 some carriers"],
+    ["rate","Rate per kg","cur",3.20,"Your carrier rate, to estimate cost"]
+  ],
+  formula:"Dimensional weight (kg) = length × width × height (cm) ÷ divisor\nBillable weight = max(actual weight, dimensional weight)",
+  faqs:[
+    ["Why do carriers charge by size?","A light but bulky box takes truck/plane space. Dimensional weight prices that space; you pay for whichever is greater, actual or dimensional."],
+    ["Which divisor should I use?","5000 is common for express carriers in cm/kg; some use 6000, and US domestic often uses inches with a 139 divisor. Check your carrier contract."],
+    ["How do I cut dim-weight cost?","Shrink the box: right-size packaging, vacuum-pack soft goods, and avoid oversized outer cartons. A few cm can drop a whole weight band."]
+  ],
+  calc:function(v){
+    var dim=v.len*v.wid*v.hei/v.divisor, bill=Math.max(v.actual,dim);
+    return {head:[["Billable weight",num(bill,2)+" kg",null],["Est. shipping cost",m(bill*v.rate),null]],
+      rows:[["Box volume",num(v.len*v.wid*v.hei/1000,1)+" litres"],
+        ["Dimensional weight",num(dim,2)+" kg"],["Actual weight",num(v.actual,2)+" kg"],
+        ["Billable weight (greater of the two)",num(bill,2)+" kg","total"],
+        ["Charged on",dim>v.actual?"Size — box is bulky for its weight":"Actual weight"],
+        ["Estimated cost at "+m(v.rate)+"/kg",m(bill*v.rate)]],
+      verdict: dim>v.actual?["warn","You are paying for size, not weight. A smaller box could cut this bill — try reducing each side and watch billable weight."]
+        :["good","Actual weight wins, so packaging size is not inflating this shipment's cost."]};
+  }},
+
+{ id:"feecompare", slug:"marketplace-fee-comparison", cat:"Marketplace fees", name:"Marketplace Fee Comparison — Amazon vs eBay vs Etsy vs Shopify",
+  desc:"The same product on four channels side by side. See where you actually keep the most — then share the result.",
+  seoT:"Amazon vs eBay vs Etsy vs Shopify Fees Compared | Sell Profit Tools",
+  seoD:"Compare the same product's profit on Amazon, eBay, Etsy and Shopify side by side. Free marketplace fee comparison calculator for sellers.",
+  inputs:[
+    ["price","Selling price","cur",39.99,"Same price on every channel"],
+    ["shipCharged","Shipping charged to buyer","cur",4.99,"Fees apply to this on marketplaces"],
+    ["cost","Product cost","cur",14.00,"Landed cost per unit"],
+    ["shipCost","Your shipping cost","cur",5.50,"Ignored on Amazon FBA row (FBA fee instead)"],
+    ["fba","Amazon FBA fulfilment fee","cur",4.25,"Size/weight dependent"]
+  ],
+  formula:"Amazon = 15% referral + FBA fee · eBay = 13.6% + 0.40 · Etsy = 6.5% + 3% + 0.25 + 0.20 listing\nShopify = 2.9% + 0.30 payment fee (plan fee not included — you bring your own traffic)\nProfit = price + shipping charged − fees − product cost − shipping cost",
+  faqs:[
+    ["Why is Shopify usually cheapest?","Shopify only takes payment processing (≈2.9% + 0.30) because it brings you no buyers — you pay for traffic yourself through ads or content. Marketplaces charge more because they supply the customers."],
+    ["Are these the exact fees for my product?","They are typical published rates checked December 2026. Category, country, account type and promotions change them — use each channel's own calculator on this page to fine-tune."],
+    ["Which channel should I choose?","The highest profit per sale is not always the winner: a channel with slightly lower margin but far more buyers can earn more per month. Compare profit × expected monthly sales."]
+  ],
+  calc:function(v){
+    var rev=v.price+v.shipCharged;
+    var ch=[
+      ["Amazon (FBA)",Math.max(0.30,rev*0.15)+v.fba,0],
+      ["eBay",rev*0.136+0.40,v.shipCost],
+      ["Etsy",rev*0.095+0.45,v.shipCost],
+      ["Shopify (own store)",rev*0.029+0.30,v.shipCost]
+    ].map(function(c){var p=rev-c[1]-v.cost-c[2];return{name:c[0],fees:c[1],profit:p,margin:rev?p/rev*100:0};});
+    var best=ch.slice().sort(function(a,b){return b.profit-a.profit;})[0];
+    var worst=ch.slice().sort(function(a,b){return a.profit-b.profit;})[0];
+    return {head:[["Best channel",best.name,best.profit>=0],["You keep there",m(best.profit)+" ("+pc(best.margin)+")",best.profit>=0]],
+      bar:{label:"Best-channel margin",value:pc(best.margin),pct:Math.max(0,Math.min(100,best.margin*2)),cls:best.margin>=20?"":best.margin>=10?"warn":"bad"},
+      rows:ch.map(function(c){return [c.name+" — fees "+m(c.fees),m(c.profit)+" · "+pc(c.margin)];})
+        .concat([["Gap: best vs worst channel",m(best.profit-worst.profit)+" per sale","total"],
+                 ["On 100 sales, that gap is",m((best.profit-worst.profit)*100)]]),
+      verdict:["good","Same product, same price: "+best.name+" keeps "+m(best.profit)+" per sale, "+m(best.profit-worst.profit)+" more than "+worst.name+". Share this comparison with a seller friend — most have never run it."]};
+  }},
+
+{ id:"profitscore", slug:"profit-score-calculator", cat:"Winner tools", name:"Profit Score Badge Generator",
+  desc:"Turn your product's numbers into a 0–100 Profit Score with a grade — a badge worth posting in seller groups.",
+  seoT:"Profit Score Calculator — Score Your Product 0–100 | Sell Profit Tools",
+  seoD:"Get a 0–100 Profit Score and grade for your product from margin, ROI, sales, returns and ad share. Free score badge generator for sellers.",
+  inputs:[
+    ["margin","Net margin","%",28,"Profit after all costs, % of price"],
+    ["roi","ROI on product cost","%",85,"Profit ÷ product cost"],
+    ["sales","Units sold per month","#",140,"Current or expected"],
+    ["returns","Return rate","%",6,"Share of orders returned"],
+    ["ads","Ad cost share of revenue","%",11,"Ad spend ÷ revenue"]
+  ],
+  formula:"Score = margin (35 pts, full at 40%) + ROI (25 pts, full at 100%) + demand (20 pts, full at 300/mo)\n+ low returns (10 pts) + low ad dependence (10 pts). Grade: A ≥80 · B ≥65 · C ≥50 · D <50",
+  faqs:[
+    ["What is a good Profit Score?","80+ (Grade A) is a product to scale. 65–79 is healthy with one weak spot to fix. Below 50, the product usually needs a price, cost or channel change before more stock."],
+    ["Why does ad share lower the score?","A product that only sells with heavy ads is rented demand — the moment ad costs rise, profit vanishes. Organic and repeat demand score higher."],
+    ["Can I share my score?","Yes — use Copy result summary or the share buttons below the result. The copied text includes your badge line and the tool link."]
+  ],
+  calc:function(v){
+    function cap(x){return Math.max(0,Math.min(1,x));}
+    var parts=[["Margin",cap(v.margin/40)*35,35],["ROI",cap(v.roi/100)*25,25],
+      ["Demand",cap(v.sales/300)*20,20],["Low returns",cap(1-v.returns/30)*10,10],
+      ["Low ad dependence",cap(1-v.ads/30)*10,10]];
+    var score=Math.round(parts.reduce(function(s,p){return s+p[1];},0));
+    var grade=score>=80?"A":score>=65?"B":score>=50?"C":"D";
+    var weak=parts.slice().sort(function(a,b){return a[1]/a[2]-b[1]/b[2];})[0];
+    return {head:[["Profit Score",score+" / 100",score>=50],["Grade",grade,score>=65]],
+      bar:{label:"Profit Score",value:score+" / 100 · Grade "+grade,pct:score,cls:score>=65?"":score>=50?"warn":"bad"},
+      rows:parts.map(function(p){return [p[0],num(p[1],1)+" / "+p[2]+" pts"];})
+        .concat([["Badge: PROFIT SCORE "+score+"/100 — Grade "+grade,score>=80?"Scale it":score>=65?"Healthy":score>=50?"Fix the weak spot":"Rethink it","total"],
+                 ["Weakest area",weak[0]]]),
+      verdict: score>=80?["good","Grade A product. Protect the margin, keep stock deep, and post the badge — this is the kind of result seller groups love."]
+        : score>=50?["warn","Workable product. Your weakest area is "+weak[0].toLowerCase()+" — improving that one number lifts the whole score fastest."]
+        :["bad","This product is fragile. Fix "+weak[0].toLowerCase()+" first, or move the capital to a stronger product."]};
+  }},
+
+{ id:"winner", slug:"product-winner-checker", cat:"Winner tools", name:"Product Winner Checker",
+  desc:"Demand, margin, competition and trend scored into one verdict: winner, test small, or skip.",
+  seoT:"Product Winner Checker — Is This Product Worth Selling? | Sell Profit Tools",
+  seoD:"Score a product idea on demand, margin, competition and trend to get a winner / test / skip verdict. Free product research checker for sellers.",
+  inputs:[
+    ["searches","Monthly searches / demand","#",4200,"Search volume or marketplace demand estimate"],
+    ["margin","Expected net margin","%",32,"After fees, shipping and ads"],
+    ["competitors","Competing listings","#",180,"Similar products already listed"],
+    ["trend","Demand trend (per quarter)","%",12,"Positive = growing, negative = fading"]
+  ],
+  formula:"Score = demand (30 pts, full at 10,000 searches) + margin (30 pts, full at 50%)\n+ low competition (25 pts, zero at 500+ listings) + trend (15 pts)\nVerdict: ≥70 winner · 50–69 test small · <50 skip",
+  faqs:[
+    ["Where do I get search volume?","Marketplace search suggestions, Google Keyword Planner, or seller research tools. Even a rough estimate beats guessing — the score shows which factor is holding the product back."],
+    ["High demand but huge competition?","That is the classic trap: demand points get cancelled by competition points. A smaller niche with fewer listings often wins on real profit."],
+    ["Does a winner score guarantee sales?","No score can. It ranks ideas so you test the strongest first with a small order, then let real sales decide."]
+  ],
+  calc:function(v){
+    function cap(x){return Math.max(0,Math.min(1,x));}
+    var parts=[["Demand",cap(v.searches/10000)*30,30],["Margin",cap(v.margin/50)*30,30],
+      ["Low competition",cap(1-v.competitors/500)*25,25],["Trend",cap((v.trend+20)/60)*15,15]];
+    var score=Math.round(parts.reduce(function(s,p){return s+p[1];},0));
+    var label=score>=70?"WINNER":score>=50?"TEST SMALL":"SKIP";
+    var weak=parts.slice().sort(function(a,b){return a[1]/a[2]-b[1]/b[2];})[0];
+    return {head:[["Winner score",score+" / 100",score>=50],["Verdict",label,score>=70]],
+      bar:{label:"Winner score",value:score+" / 100 · "+label,pct:score,cls:score>=70?"":score>=50?"warn":"bad"},
+      rows:parts.map(function(p){return [p[0],num(p[1],1)+" / "+p[2]+" pts"];})
+        .concat([["Verdict",label,"total"],["Biggest risk",weak[0]]]),
+      verdict: score>=70?["good","Winner profile: demand, margin and competition line up. Order a test batch, list fast, and watch the first 30 days of real data."]
+        : score>=50?["warn","Test small. The idea has promise but "+weak[0].toLowerCase()+" is the risk — a small order limits the downside while you learn."]
+        :["bad","Skip this one. "+weak[0]+" kills it — put the same money behind a stronger-scoring product."]};
+  }},
+
+{ id:"pricepsych", slug:"price-psychology-tester", cat:"Winner tools", name:"Price Psychology Tester",
+  desc:"Charm pricing tested against your costs: what .99, .95 and round prices do to profit per sale.",
+  seoT:"Charm Pricing Calculator — .99 vs Round Prices | Sell Profit Tools",
+  seoD:"Test charm pricing (.99, .95, .49) against round prices and see profit per sale at each. Free price psychology tester for online sellers.",
+  inputs:[
+    ["price","Price you are considering","cur",30,"Your current / planned price"],
+    ["cost","Total cost per unit","cur",13.50,"Landed cost + shipping you cover"],
+    ["fee","Marketplace / payment fees","%",15,"Percentage of final price"]
+  ],
+  formula:"Profit at a price = price × (1 − fee %) − cost\nCharm candidates are built around your price: just-under (.99), .95, .49 and the round number above",
+  faqs:[
+    ["Does .99 pricing really work?","Prices ending in .99 are read as “in the twenties” rather than thirty — the left-digit effect. It tends to help value products; premium brands often do better with clean round prices that signal quality."],
+    ["What about .95 endings?",".95 reads slightly more premium than .99 while keeping the left-digit benefit — common in beauty and home goods."],
+    ["How much conversion lift do I need?","The table shows profit per sale at each price. If a charm price earns 3% less per sale, it only needs about 3% more sales to win — usually a good bet below round thresholds."]
+  ],
+  calc:function(v){
+    var base=Math.ceil(v.price);
+    var cands=[["Round price",Math.ceil(v.price)],["Just-under .99",base-0.01>0?base-0.01:v.price],
+      [".95 ending",base-0.05>0?base-0.05:v.price],[".49 ending",base-0.51>0?base-0.51:v.price],
+      ["Your price",v.price]];
+    var rows=cands.map(function(c){
+      var p=c[1]*(1-v.fee/100)-v.cost;
+      return [c[0]+" — "+m(c[1]),m(p)+" profit · "+pc(c[1]?p/c[1]*100:0)+" margin"];
+    });
+    var charm=(base-0.01>0?base-0.01:v.price), pCharm=charm*(1-v.fee/100)-v.cost;
+    var pRound=Math.ceil(v.price)*(1-v.fee/100)-v.cost;
+    var lift=pCharm>0?(pRound/pCharm-1)*100:0;
+    return {head:[["Charm price to test",m(charm),pCharm>=0],["Profit there",m(pCharm),pCharm>=0]],
+      bar:{label:"Margin at charm price",value:pc(charm?pCharm/charm*100:0),pct:Math.max(0,Math.min(100,(charm?pCharm/charm*100:0)*2)),cls:pCharm>=0?"":"bad"},
+      rows:rows.concat([["Extra sales charm price needs vs round",pc(Math.max(0,lift))+" more","total"]]),
+      verdict: pCharm<0?["bad","At the charm price you lose money after fees. Your cost is too high for this price band — move up a band or cut cost."]
+        :["good","Test "+m(charm)+" against "+m(Math.ceil(v.price))+". The charm price needs only about "+pc(Math.max(0,lift))+" more sales to earn the same total profit — and left-digit pricing often delivers more than that."]};
+  }},
+
+{ id:"bundle", slug:"bundle-profit-calculator", cat:"Pricing & profit", name:"Bundle Profit Calculator",
+  desc:"Sell two or three together: buyer saving, your extra profit, and the shipping you stop paying twice.",
+  seoT:"Bundle Profit Calculator — Multi-Pack Pricing & Profit | Sell Profit Tools",
+  seoD:"Calculate bundle pricing profit versus selling items singly, including shipping savings and fees. Free bundle calculator for online sellers.",
+  inputs:[
+    ["items","Items in the bundle","#",3,"Units per bundle"],
+    ["soloPrice","Single item price","cur",14.99,"Price when sold alone"],
+    ["bundlePrice","Bundle price","cur",34.99,"Price for the whole bundle"],
+    ["cost","Cost per item","cur",5.20,"Landed cost"],
+    ["shipSolo","Shipping per single order","cur",4.50,"What one order costs you to ship"],
+    ["shipBundle","Shipping per bundle order","cur",5.80,"One parcel for the bundle"],
+    ["fee","Marketplace / payment fees","%",15,"Percentage of price"]
+  ],
+  formula:"Solo profit (same items, separate orders) = items × [solo price × (1 − fee %) − cost − solo shipping]\nBundle profit = bundle price × (1 − fee %) − items × cost − bundle shipping",
+  faqs:[
+    ["Why do bundles earn more?","One parcel instead of three, one fee-bearing transaction, and a higher basket that absorbs ad cost better. The buyer still saves versus buying singly."],
+    ["How big should the buyer saving be?","Enough to feel like a deal — often 10–25% versus singles — while your profit per order still rises. This calculator shows both sides."],
+    ["Do bundles help with ads?","Yes: a bigger order value means each click can cost more and still profit. Check the bundle in the ROAS calculator."]
+  ],
+  calc:function(v){
+    var soloEach=v.soloPrice*(1-v.fee/100)-v.cost-v.shipSolo;
+    var soloTotal=soloEach*v.items;
+    var bundle=v.bundlePrice*(1-v.fee/100)-v.items*v.cost-v.shipBundle;
+    var saving=v.items*v.soloPrice-v.bundlePrice;
+    return {head:[["Bundle profit / order",m(bundle),bundle>=0],["Buyer saves",m(saving),saving>=0]],
+      bar:{label:"Bundle margin",value:pc(v.bundlePrice?bundle/v.bundlePrice*100:0),pct:Math.max(0,Math.min(100,(v.bundlePrice?bundle/v.bundlePrice*100:0)*2)),cls:bundle>=0?"":"bad"},
+      rows:[["Profit per single-item order",m(soloEach)],
+        ["Same "+num(v.items)+" items sold singly",m(soloTotal)],
+        ["Bundle profit (one order)",m(bundle),"total"],
+        ["Extra profit from bundling",m(bundle-soloTotal)],
+        ["Buyer saving vs singles",m(saving)+" ("+pc(v.items*v.soloPrice?saving/(v.items*v.soloPrice)*100:0)+")"],
+        ["Shipping saved",m(v.items*v.shipSolo-v.shipBundle)]],
+      verdict: bundle<soloTotal?["warn","This bundle earns less than selling singly — the discount is too deep or bundle shipping too high. Raise the bundle price a little and re-check."]
+        :["good","Bundling wins: "+m(bundle-soloTotal)+" more profit per order while the buyer still saves "+m(saving)+". That is a listing worth promoting."]};
+  }},
+
+{ id:"returns", slug:"return-rate-calculator", cat:"Pricing & profit", name:"Return Rate Impact Calculator",
+  desc:"What returns really cost per order — and the return rate at which the product stops making money.",
+  seoT:"Return Rate Calculator — True Cost of Returns | Sell Profit Tools",
+  seoD:"Calculate the true profit per order after returns and the break-even return rate for your product. Free returns impact calculator for sellers.",
+  inputs:[
+    ["price","Selling price","cur",44.99,"Per order"],
+    ["cost","Product cost","cur",16.00,"Landed cost per unit"],
+    ["fee","Marketplace / payment fees","%",15,"Assumed refunded on returns except as noted"],
+    ["rate","Return rate","%",12,"Share of orders returned"],
+    ["returnShip","Return shipping cost to you","cur",6.50,"Label + handling per return"],
+    ["resell","Returned units resellable","%",70,"Share you can sell again at full value"],
+    ["orders","Orders per month","#",300,"For the monthly impact"]
+  ],
+  formula:"Profit if kept = price × (1 − fee %) − cost\nLoss if returned = return shipping + cost × (1 − resellable %)\nExpected profit / order = (1 − return %) × kept profit − return % × return loss",
+  faqs:[
+    ["Why do returns hurt so much?","You refund the price, pay return shipping, and some units come back unsellable — three hits on one order. Categories like fashion can see 20–40% return rates."],
+    ["How do I lower the return rate?","Accurate size guides, honest photos, quality control and clear descriptions. Universal-size products (no sizing) return far less — one reason they suit marketplace arbitrage."],
+    ["What is the break-even return rate?","The rate where expected profit hits zero. If your real rate is close to it, the product is one bad month from losing money."]
+  ],
+  calc:function(v){
+    var kept=v.price*(1-v.fee/100)-v.cost;
+    var loss=v.returnShip+v.cost*(1-v.resell/100);
+    var r=v.rate/100, expected=(1-r)*kept-r*loss;
+    var beRate=(kept+loss)>0?kept/(kept+loss)*100:0;
+    return {head:[["True profit / order",m(expected),expected>=0],["Break-even return rate",pc(beRate),v.rate<beRate]],
+      bar:{label:"Return-rate headroom",value:pc(v.rate)+" now · breaks at "+pc(beRate),pct:Math.max(0,Math.min(100,beRate?v.rate/beRate*100:100)),cls:v.rate>=beRate?"bad":v.rate>beRate*0.7?"warn":""},
+      rows:[["Profit when the customer keeps it",m(kept)],
+        ["Loss when it comes back","−"+m(loss)],
+        ["Expected profit per order at "+pc(v.rate,0)+" returns",m(expected),"total"],
+        ["Monthly profit on "+num(v.orders)+" orders",m(expected*v.orders)],
+        ["Monthly cost of returns",m(r*loss*v.orders+(r*kept*v.orders))],
+        ["Profit with zero returns (for comparison)",m(kept*v.orders)+"/mo"]],
+      verdict: expected<0?["bad","Returns have eaten the whole margin. Cut the return rate, raise the price, or drop the product — volume makes this worse, not better."]
+        : v.rate>beRate*0.7?["warn","You are using most of your return-rate headroom (breaks at "+pc(beRate)+"). Small quality or sizing fixes pay for themselves here."]
+        :["good","Returns are under control: true profit is "+m(expected)+" per order, with headroom up to a "+pc(beRate)+" return rate."]};
+  }},
+
+{ id:"adbreakeven", slug:"ad-break-even-roas-calculator", cat:"Ads & growth", name:"Ad Break-Even ROAS Visual",
+  desc:"Your break-even ROAS, max cost per order and max click price — visualised against what you pay now.",
+  seoT:"Break-Even ROAS Calculator — Max CPA & CPC | Sell Profit Tools",
+  seoD:"Calculate break-even ROAS, maximum cost per acquisition and maximum CPC from margin and conversion rate. Free ad break-even calculator.",
+  inputs:[
+    ["margin","Gross margin","%",45,"Before ad spend"],
+    ["aov","Average order value","cur",52,"Revenue per order"],
+    ["cpc","Cost per click you pay","cur",0.85,"Current average CPC"],
+    ["conv","Conversion rate","%",3.2,"Clicks that become orders"]
+  ],
+  formula:"Break-even ROAS = 1 ÷ margin · Max cost per order = AOV × margin\nYour cost per order = CPC ÷ conversion rate · Max CPC = max cost per order × conversion rate",
+  faqs:[
+    ["What ROAS do I actually need?","Only your margin decides: at 45% margin, break-even ROAS is about 2.2. Chasing a generic “4× ROAS” target can make you kill profitable ads or keep losing ones."],
+    ["Which lever matters most?","Conversion rate. Doubling it halves your cost per order at the same CPC — usually cheaper than bidding more."],
+    ["How do I use max CPC?","It is your bidding ceiling. Above it, each order loses money on average; below it, ads add profit. Set platform bid caps near it."]
+  ],
+  calc:function(v){
+    var beRoas=v.margin?100/v.margin:Infinity;
+    var maxCpa=v.aov*v.margin/100;
+    var cpa=v.conv?v.cpc/(v.conv/100):Infinity;
+    var maxCpc=maxCpa*v.conv/100;
+    var ratio=maxCpa?cpa/maxCpa*100:100;
+    return {head:[["Break-even ROAS",isFinite(beRoas)?num(beRoas,2)+"×":"—",null],
+        ["Your cost / order",m(cpa),cpa<=maxCpa]],
+      bar:{label:"Your CPA vs max allowed",value:m(cpa)+" of "+m(maxCpa),pct:Math.max(0,Math.min(100,ratio)),cls:ratio<=80?"":ratio<=100?"warn":"bad"},
+      rows:[["Break-even ROAS at "+pc(v.margin,0)+" margin",isFinite(beRoas)?num(beRoas,2)+"×":"—"],
+        ["Max cost per order (CPA ceiling)",m(maxCpa)],
+        ["Your current cost per order",m(cpa),"total"],
+        ["Profit per order after ads",m(maxCpa-cpa)],
+        ["Max CPC at "+pc(v.conv)+" conversion",m(maxCpc)],
+        ["Conversion needed at current CPC",pc(v.cpc&&maxCpa?v.cpc/maxCpa*100:0)]],
+      verdict: cpa>maxCpa?["bad","Ads lose "+m(cpa-maxCpa)+" per order. Cap bids near "+m(maxCpc)+" CPC, or lift conversion/price before spending more."]
+        :["good","Ads are inside the ceiling with "+m(maxCpa-cpa)+" profit per order after ad cost. You can bid up to about "+m(maxCpc)+" CPC and still break even."]};
+  }},
+
+{ id:"dailygoal", slug:"daily-profit-goal-calculator", cat:"Pricing & profit", name:"Seller Daily Profit Goal Tracker",
+  desc:"Pick a monthly profit goal — see exactly how many sales a day gets you there, and the gap from today.",
+  seoT:"Daily Sales Goal Calculator — Sales Per Day to Hit Profit | Sell Profit Tools",
+  seoD:"Calculate how many sales per day you need to hit a monthly profit goal, from profit per sale. Free daily profit goal tracker for sellers.",
+  inputs:[
+    ["goal","Monthly profit goal","cur",3000,"Profit, not revenue"],
+    ["perSale","Profit per sale","cur",11.50,"After fees, shipping and ads"],
+    ["price","Selling price","cur",34.99,"To show the revenue it implies"],
+    ["days","Selling days per month","#",30,"Days your store sells"],
+    ["current","Sales per day now","#",4,"Your current average"]
+  ],
+  formula:"Sales needed / month = goal ÷ profit per sale\nSales needed / day = monthly sales ÷ selling days · Gap = needed − current",
+  faqs:[
+    ["Profit goal or revenue goal?","Always profit. A revenue goal can be hit while losing money; a profit goal forces price, cost and ads to stay honest."],
+    ["What if the daily number looks huge?","Two levers: more sales, or more profit per sale. Raising profit per sale by 20% cuts the sales needed by about 17% — often easier than finding 17% more buyers."],
+    ["How do I track it?","Compare each day's sales with the needed number. Share the goal card with your team so everyone sees the same target."]
+  ],
+  calc:function(v){
+    var monthly=v.perSale?v.goal/v.perSale:Infinity;
+    var daily=v.days?monthly/v.days:Infinity;
+    var gap=daily-v.current;
+    var progress=daily?v.current/daily*100:0;
+    return {head:[["Sales needed / day",isFinite(daily)?num(daily,1):"—",gap<=0],
+        ["Gap from today",gap<=0?"Goal pace ✓":"+"+num(gap,1)+" / day",gap<=0]],
+      bar:{label:"Progress to goal pace",value:num(v.current)+" of "+num(daily,1)+" sales/day",pct:Math.max(0,Math.min(100,progress)),cls:progress>=100?"":progress>=60?"warn":"bad"},
+      rows:[["Monthly profit goal",m(v.goal)],
+        ["Sales needed per month",isFinite(monthly)?num(Math.ceil(monthly)):"—"],
+        ["Sales needed per day",isFinite(daily)?num(daily,1):"—","total"],
+        ["Revenue that implies per month",isFinite(monthly)?m(monthly*v.price):"—"],
+        ["Current pace profit per month",m(v.current*v.days*v.perSale)],
+        ["Extra sales needed per month",gap>0?num(Math.ceil(gap*v.days)):"0 — on pace"]],
+      verdict: gap<=0?["good","You are already selling at goal pace: "+num(v.current)+" sales a day reaches "+m(v.goal)+" monthly profit. Raise the goal or bank the surplus."]
+        :["warn","You need "+num(gap,1)+" more sales a day. Split it: better listings/ads for volume, and a price or bundle test for profit per sale."]};
+  }}
+,
+{ id:"amazon2027", slug:"amazon-fba-fee-changes-2027-calculator", cat:"Marketplace fees", name:"Amazon FBA Fee Changes 2027 Calculator",
+  desc:"2026 vs 2027 FBA fulfilment and storage — see what the 15 Jan / 1 Feb 2027 changes do to profit per unit.",
+  seoT:"Amazon FBA Fee Changes 2027 Calculator — 2026 vs 2027 Profit | Sell Profit Tools",
+  seoD:"Compare Amazon FBA profit per unit under 2026 vs 2027 fulfilment and storage fees. Fulfilment rises $0.19/unit on average from 15 January 2027; storage becomes age-based 1 February 2027.",
+  inputs:[
+    ["price","Selling price","cur",29.99,"Price the buyer pays"],
+    ["cost","Product + inbound cost / unit","cur",10.70,"Product, packaging and freight to Amazon"],
+    ["referral","Referral fee","%",15,"Mostly unchanged in 2027; 3D printers and Renewed differ"],
+    ["fba26","FBA fulfilment fee 2026","cur",4.25,"Your current non-peak fee for this size tier"],
+    ["fba27","FBA fulfilment fee 2027","cur",4.44,"Default = 2026 + $0.19 average rise; enter your exact 2027 rate"],
+    ["stor26","Storage & other / unit 2026","cur",0.40,"Monthly storage spread over units sold"],
+    ["stor27","Storage & other / unit 2027","cur",0.40,"Age-based from 1 Feb 2027 — older stock costs more"],
+    ["units","Units sold per month","#",300,"To show the monthly impact"]
+  ],
+  formula:"Profit 2026 = price − referral − FBA 2026 − storage 2026 − cost\nProfit 2027 = price − referral − FBA 2027 − storage 2027 − cost\nMonthly impact = (profit 2027 − profit 2026) × units/month",
+  faqs:[
+    ["What changes on 15 January 2027?","New non-peak FBA fulfilment fees (up $0.19 per unit on average, about 0.8% of average selling price), new bulky/oversize tiers, narrower Low-Price FBA eligibility, and apparel/shoes returns-processing changes. Holiday peak fees run until 14 January 2027."],
+    ["What changes on 1 February 2027?","Storage becomes one unified age-based monthly fee; the storage utilisation and aged-inventory surcharges are removed. Low-inventory-level fee rules, AWD and multichannel distribution fees also change. Stock older than about six months generally costs more to store."],
+    ["Do referral fees change in 2027?","Mostly no. Exceptions: 3D printers pay 12% on the first $200 and 5% above (from 5 November 2026), and eligible Amazon Renewed products pay a promotional 10% until 18 October 2027. The 3.5% fuel and logistics surcharge on fulfilment fees stays."],
+    ["Where do I get my exact 2027 fee?","In Seller Central's 2027 fee summary / revenue calculator for your ASIN, size tier and price band. The $0.19 here is Amazon's average — small items priced over $50 rise more. Always confirm before repricing."]
+  ],
+  calc:function(v){
+    var ref=Math.max(0.30,v.price*v.referral/100);
+    var p26=v.price-ref-v.fba26-v.stor26-v.cost;
+    var p27=v.price-ref-v.fba27-v.stor27-v.cost;
+    var diff=p27-p26;
+    var priceFix=v.referral<100?Math.max(0,-diff)/(1-v.referral/100):0;
+    return {head:[["Profit / unit 2027",m(p27),p27>=0],["Change vs 2026",m(diff)+" / unit",diff>=0]],
+      rows:[["Selling price",m(v.price)],["Referral fee ("+pc(v.referral,0)+")","−"+m(ref)],
+        ["FBA fulfilment 2026 → 2027",m(v.fba26)+" → "+m(v.fba27)],
+        ["Storage & other 2026 → 2027",m(v.stor26)+" → "+m(v.stor27)],
+        ["Profit per unit 2026",m(p26)],["Profit per unit 2027",m(p27),"total"],
+        ["Net margin 2027",pc(v.price?p27/v.price*100:0)],
+        ["Monthly impact at "+num(v.units)+" units",m(diff*v.units)],
+        ["Price rise to fully offset",diff<0?m(priceFix):"None needed"]],
+      verdict: p27<0?["bad","Under 2027 fees this product loses money. Reprice, reduce size/weight tier, or clear stock before the new storage rates bite."]
+        : diff<0?["warn","2027 fees cost you "+m(-diff)+" per unit ("+m(-diff*v.units)+" a month at this volume). A "+m(priceFix)+" price rise offsets it after referral fees."]
+        :["good","Your entered 2027 fees leave profit unchanged or better. Double-check the exact rate card in Seller Central before relying on it."]};
+  }},
+
+{ id:"etsyalt", slug:"etsy-vs-payhip-gumroad-calculator", cat:"Marketplace fees", name:"Etsy vs Payhip vs Gumroad Calculator",
+  desc:"Stay on Etsy or move digital sales? Compare monthly profit after fees — including the 16 Dec 2026 AI-terms change.",
+  seoT:"Etsy vs Payhip vs Gumroad Fee Calculator — Digital Sellers | Sell Profit Tools",
+  seoD:"Compare monthly profit selling digital products on Etsy, Payhip and Gumroad after platform and payment fees, and what Etsy's 16 December 2026 AI-training terms mean for sellers.",
+  inputs:[
+    ["price","Price per order","cur",25,"Digital product price, no shipping"],
+    ["orders","Orders per month","#",50,"Expected monthly orders"],
+    ["cost","Cost per order","cur",2,"Design/tooling cost spread per sale"],
+    ["proc","Payment processing","%",2.9,"Card processing % (plus flat fee below)"],
+    ["procFlat","Processing flat fee","cur",0.30,"Per order"],
+    ["offsite","Etsy Offsite Ads share","%",0,"% of Etsy orders from Offsite Ads (12–15% fee)"],
+    ["payhipMonthly","Payhip plan monthly fee","cur",0,"Free $0 (5%) · Plus $29 (2%) · Pro $99 (0%)"],
+    ["payhipPct","Payhip transaction fee","%",5,"Match your plan: 5 / 2 / 0"],
+    ["discover","Gumroad Discover share","%",0,"% of Gumroad orders via Discover (30% all-in)"]
+  ],
+  formula:"Etsy/order = 0.20 listing + price × (6.5% + processing %) + flat + offsite share × 13.5% × price\nPayhip/month = orders × (price × (plan % + processing %) + flat) + plan fee\nGumroad direct/order = price × (10% + processing %) + 0.50 + flat · Discover = 30% all-in",
+  faqs:[
+    ["What changed in Etsy's terms on 16 December 2026?","Etsy's updated Terms of Use let Etsy and its partners/vendors use seller content (listing photos, descriptions, reviews) to develop, train, test and improve AI/ML technologies, under a perpetual, irrevocable licence. Etsy says it does not train models designed to copy sellers' items and sellers still own their work. Fees did not change."],
+    ["Why compare Payhip and Gumroad?","They are the common digital-download alternatives. Payhip: Free 5%, Plus $29/month + 2%, Pro $99/month + 0% (processing extra), no explicit AI-training clause found in reviewed terms, and its content licence can be ended by deleting the file. Gumroad: 10% + $0.50 direct plus processing, 30% including processing on Discover sales, no monthly fee."],
+    ["What does this calculator not capture?","Traffic. Etsy brings built-in buyers; Payhip/Gumroad depend much more on your own audience (Payhip marketplace needs approval and $50+ genuine sales). A cheaper fee on zero orders is still zero — model realistic order counts per platform."],
+    ["Are these rates current?","US rates checked 7–13 December 2026 from published pricing. Processing, regulatory fees and VAT on fees vary by country — adjust the processing fields and confirm current terms before moving a shop."]
+  ],
+  calc:function(v){
+    var proc=v.price*v.proc/100+v.procFlat;
+    var etsyFee=0.20+v.price*6.5/100+proc+v.offsite/100*13.5/100*v.price;
+    var payhipFee=v.price*v.payhipPct/100+proc;
+    var gumDirect=v.price*10/100+0.50+proc;
+    var gumFee=(1-v.discover/100)*gumDirect+v.discover/100*(v.price*30/100);
+    var base=v.price-v.cost;
+    var etsyM=v.orders*(base-etsyFee);
+    var payhipM=v.orders*(base-payhipFee)-v.payhipMonthly;
+    var gumM=v.orders*(base-gumFee);
+    var best=Math.max(etsyM,payhipM,gumM);
+    var bestName=best===etsyM?"Etsy":best===payhipM?"Payhip":"Gumroad";
+    return {head:[["Best monthly profit",bestName+" "+m(best),best>=0],["Etsy monthly profit",m(etsyM),etsyM>=0]],
+      rows:[["Revenue ("+num(v.orders)+" × "+m(v.price)+")",m(v.orders*v.price)],
+        ["Etsy fees / order",m(etsyFee)+" ("+pc(v.price?etsyFee/v.price*100:0)+")"],
+        ["Payhip fees / order + plan",m(payhipFee)+" + "+m(v.payhipMonthly)+"/mo"],
+        ["Gumroad fees / order (blended)",m(gumFee)+" ("+pc(v.price?gumFee/v.price*100:0)+")"],
+        ["Monthly profit — Etsy",m(etsyM)],["Monthly profit — Payhip",m(payhipM)],
+        ["Monthly profit — Gumroad",m(gumM),"total"],
+        ["Payhip vs Etsy per month",m(payhipM-etsyM)]],
+      verdict: best<0?["bad","All three lose money at this price, cost and volume. Raise price or cut cost before choosing a platform."]
+        :["good","On fees alone "+bestName+" wins by "+m(best-Math.min(etsyM,payhipM,gumM))+" a month over the weakest option. Weigh that against Etsy's built-in buyers and the 16 Dec 2026 AI-terms change before moving."]};
+  }},
+
+{ id:"einvoice", slug:"eu-e-invoicing-readiness-checker", cat:"Import & shipping", name:"EU E-Invoicing Readiness Checker",
+  desc:"France, Germany, Poland or Spain: your B2B e-invoicing deadline, days left and readiness score.",
+  seoT:"EU E-Invoicing Deadline Checker — France, Germany, Poland, Spain | Sell Profit Tools",
+  seoD:"Check your domestic B2B e-invoicing deadline in France, Germany, Poland and Spain by turnover, days remaining and readiness. Deadlines checked December 2026.",
+  inputs:[
+    ["country","Country (1=FR 2=DE 3=PL 4=ES)","#",1,"1 France · 2 Germany · 3 Poland · 4 Spain"],
+    ["turnover","Annual turnover","cur",60000,"In EUR (Poland: monthly invoicing below)"],
+    ["monthly","Monthly invoicing total","cur",4000,"Poland small-invoicer test: PLN 10,000/month"],
+    ["ready","Readiness so far","%",30,"Software, format, platform, customer data — honest %"]
+  ],
+  formula:"Deadline = country rule by turnover/size (see FAQ)\nDays left = deadline − today · Readiness gap = 100% − readiness %",
+  faqs:[
+    ["France deadline?","Since 1 September 2026 all French businesses must receive e-invoices and large/mid-sized companies must issue them. SMEs and micro-businesses (including micro-entrepreneurs) must issue from 1 September 2027, via an approved platform (plateforme agréée), in Factur-X, UBL or CII format, with e-reporting."],
+    ["Germany deadline?","Receiving e-invoices has been mandatory since 1 January 2025. Issuing: from 1 January 2027 if prior-year turnover was above €800,000, and from 1 January 2028 for all other suppliers. Format: XRechnung, ZUGFeRD or another EN 16931 format. Small invoices up to €250 and Kleinunternehmer supplies are exempt from issuing."],
+    ["Poland deadline?","KSeF national system: issuing since 1 February 2026 for the largest companies and 1 April 2026 for most others; everyone must receive through KSeF. Businesses invoicing up to PLN 10,000 a month join from 1 January 2027, when penalties can also apply."],
+    ["Spain deadline?","Domestic B2B e-invoicing from 6 October 2027 for businesses with turnover above €8 million, and 6 October 2028 for all other businesses and the self-employed, via private platforms or the tax agency's public solution, with invoice/payment status reporting."],
+    ["Is this legal advice?","No. Domestic B2B dates checked December 2026; B2G (public sector) and cross-border ViDA rules differ, exceptions apply, and calendars have shifted before. Confirm with your tax authority or accountant before planning."]
+  ],
+  calc:function(v){
+    var c=Math.round(v.country); if(c<1)c=1; if(c>4)c=4;
+    var name,deadline,format,note;
+    if(c===1){name="France";deadline=new Date(2027,8,1);format="Factur-X / UBL / CII via plateforme agréée";
+      note="Receiving already mandatory since 1 Sep 2026 — you should already be able to receive e-invoices.";}
+    else if(c===2){name="Germany";deadline=v.turnover>800000?new Date(2027,0,1):new Date(2028,0,1);
+      format="XRechnung / ZUGFeRD (EN 16931)";note="Receiving mandatory since 1 Jan 2025. Issuing depends on prior-year turnover vs €800,000.";}
+    else if(c===3){name="Poland";deadline=v.monthly<=10000?new Date(2027,0,1):new Date(2026,3,1);
+      format="KSeF FA(3) national system";note="Receiving through KSeF already mandatory. Small invoicers (≤PLN 10,000/month) join 1 Jan 2027.";}
+    else {name="Spain";deadline=v.turnover>8000000?new Date(2027,9,6):new Date(2028,9,6);
+      format="Structured e-invoice via platform / public solution";note="Turnover above €8m starts 6 Oct 2027; everyone else 6 Oct 2028.";}
+    var days=Math.ceil((deadline-new Date())/86400000);
+    var gap=Math.max(0,100-v.ready);
+    var when=deadline.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+    return {head:[["Your deadline ("+name+")",when,days>=0],["Days left",days>=0?num(days):"Passed by "+num(-days),days>=0]],
+      bar:{label:"Readiness",value:pc(v.ready,0)+" ready",pct:Math.max(0,Math.min(100,v.ready)),cls:v.ready>=80?"":v.ready>=50?"warn":"bad"},
+      rows:[["Country",name],["Issuing deadline",when],["Required format / route",format],
+        ["Days remaining",days>=0?num(days):"Overdue by "+num(-days),"total"],
+        ["Readiness gap to close",pc(gap,0)],
+        ["Suggested pace",days>0&&gap>0?pc(gap/Math.max(1,days/30))+" readiness per month":"—"]],
+      verdict: days<0?["bad","This deadline has passed for your profile. "+note+" Confirm your position with your accountant now — penalties may apply."]
+        : v.ready>=80?["good","On track: "+num(days)+" days left and "+pc(v.ready,0)+" ready. "+note]
+        :["warn",num(days)+" days left but only "+pc(v.ready,0)+" ready. Next steps: pick compliant software/platform, clean customer VAT data, and test one invoice end-to-end. "+note]};
+  }}
+
+];
+
+var CATS=["All tools","Marketplace fees","Winner tools","Pricing & profit","Import & shipping","Ads & growth"];
+var state={cat:"All tools",q:"",tool:"ebay",vals:{}};
+TOOLS.forEach(function(t){ state.vals[t.id]={}; t.inputs.forEach(function(i){ state.vals[t.id][i[0]]=i[3]; }); });
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function toolById(id){return TOOLS.filter(function(t){return t.id===id;})[0];}
+
+function renderChips(){
+  $("chips").innerHTML=CATS.map(function(c){
+    return '<button class="chip" aria-pressed="'+(state.cat===c)+'" data-cat="'+c+'">'+c+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){
+    b.onclick=function(){state.cat=b.getAttribute("data-cat");renderChips();renderGrid();};
+  });
+}
+function visible(){
+  var list=TOOLS.filter(function(t){
+    var okCat=state.cat==="All tools"||t.cat===state.cat;
+    var hay=(t.name+" "+t.desc+" "+t.cat).toLowerCase();
+    return okCat && hay.indexOf(state.q.toLowerCase())>-1;
+  });
+  if(state.q===""&&state.cat==="All tools"){
+    var cur=toolById(state.tool);
+    list=list.sort(function(a,b){return (b.cat===cur.cat)-(a.cat===cur.cat);}).slice(0,6);
+  }
+  return list;
+}
+function renderGrid(){
+  var list=visible();
+  $("count").textContent=list.length+" of "+TOOLS.length+" tools";
+  $("empty").hidden=list.length>0;
+  $("grid").innerHTML=list.map(function(t){
+    return '<button class="card'+(state.tool===t.id?" active":"")+'" data-tool="'+t.id+'">'
+      +'<span class="tag">'+t.cat+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p>'
+      +'<span class="open">Open calculator →</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("grid").children,function(b){
+    b.onclick=function(){openTool(b.getAttribute("data-tool"),true);};
+  });
+}
+function unitLabel(u){ return u==="cur"?CUR:u; }
+
+/* sharing — buttons point at the planned public sellprofittools.com URLs */
+function toolUrl(t){ return "https://sellprofittools.com/tools/"+t.slug+"/"; }
+function shareLinks(url,text){
+  var u=encodeURIComponent(url), tx=encodeURIComponent(text);
+  return [
+    ["WhatsApp","https://wa.me/?text="+encodeURIComponent(text+" "+url)],
+    ["Facebook","https://www.facebook.com/sharer/sharer.php?u="+u],
+    ["X","https://twitter.com/intent/tweet?text="+tx+"&url="+u],
+    ["Telegram","https://t.me/share/url?url="+u+"&text="+tx]
+  ];
+}
+function shareRowHtml(url,text){
+  return '<span class="share-label">Share:</span>'
+    + shareLinks(url,text).map(function(s){
+        return '<a class="share-btn" href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+'</a>';
+      }).join("")
+    + '<button class="share-btn" type="button" data-copy-link="'+url+'">Copy tool URL</button>';
+}
+function wireCopyLinks(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll("[data-copy-link]"),function(b){
+    b.onclick=function(){
+      var btn=b;
+      copyText(b.getAttribute("data-copy-link"),function(){
+        btn.textContent="URL copied ✓";
+        setTimeout(function(){btn.textContent="Copy tool URL";},1800);
+      });
+    };
+  });
+}
+function copyText(txt,done){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done();});
+  } else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  var ta=document.createElement("textarea"); ta.value=txt;
+  ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+}
+function scoreBarHtml(bar){
+  if(!bar) return "";
+  return '<div class="scorebar"><div class="sb-label"><span>'+bar.label+'</span><span>'+bar.value+'</span></div>'
+    +'<div class="sb-track"><div class="sb-fill '+(bar.cls||"")+'" style="width:'+Math.max(0,Math.min(100,bar.pct))+'%"></div></div></div>';
+}
+function adSlotHtml(kind,note){
+  return '<div class="adslot '+kind+'" role="complementary" aria-label="Advertisement placeholder">'
+    +'<span class="ad-label">Advertisement</span>'
+    +'<span class="ad-size">responsive · space reserved so the page never jumps</span></div>';
+}
+
+function renderCalc(){
+  var t=toolById(state.tool), v=state.vals[t.id], r=t.calc(v);
+  var inputs=t.inputs.map(function(i){
+    return '<div class="field"><label for="in-'+i[0]+'">'+i[1]+'</label>'
+      +'<div class="inputwrap"><input id="in-'+i[0]+'" type="number" inputmode="decimal" step="any" min="0" value="'+v[i[0]]+'" data-key="'+i[0]+'">'
+      +'<span class="unit">'+unitLabel(i[2])+'</span></div>'
+      +(i[4]?'<div class="hint">'+i[4]+'</div>':'')+'</div>';
+  }).join("");
+  var head=r.head.map(function(h){
+    var cls=h[2]===null?"":(h[2]?"pos":"neg");
+    return '<div class="big"><span>'+h[0]+'</span><b class="'+cls+'">'+h[1]+'</b></div>';
+  }).join("");
+  var rows=r.rows.map(function(row){
+    return '<tr'+(row[2]==="total"?' class="total"':'')+'><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';
+  }).join("");
+  var faqs=t.faqs.map(function(f){
+    return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>';
+  }).join("");
+  var related=TOOLS.filter(function(x){return x.id!==t.id;})
+    .sort(function(a,b){return (b.cat===t.cat)-(a.cat===t.cat);}).slice(0,4)
+    .map(function(x){return '<a href="/tools/'+x.slug+'/">'+x.name+'</a>';}).join("");
+
+  $("calc").innerHTML=
+    '<div class="calc-head"><span class="tag">'+t.cat+'</span><h2>'+t.name+'</h2><p>'+t.desc+'</p></div>'
+    +'<div class="calc-body"><div class="inputs">'+inputs+'</div>'
+    +'<div class="results"><h3>Your result</h3><div class="headline">'+head+'</div>'
+    +scoreBarHtml(r.bar)
+    +'<table class="break">'+rows+'</table>'
+    +'<div class="verdict '+r.verdict[0]+'">'+r.verdict[1]+'</div>'
+    +'<div class="result-actions"><button class="btn primary" id="copyBtn">Copy result summary</button>'
+    +'<button class="btn" id="resetBtn">Reset example values</button></div>'
+    +'<div class="share-row" id="toolShare">'+shareRowHtml(toolUrl(t),t.name+" — "+r.head[0][0]+": "+r.head[0][1]+" (free calculator, Sell Profit Tools)")+'</div>'
+    +'<p class="note" style="margin-top:12px">Estimates only — fee presets checked 13 Dec 2026. Confirm current rates in your seller dashboard.</p>'
+    +'</div></div>'
+    +""
+    +'<div class="calc-foot"><div><h3>How the maths works</h3><div class="formula">'+esc(t.formula).replace(/\n/g,"<br>")+'</div>'
+    +'<h3 style="margin-top:22px">Frequently asked questions</h3>'+faqs+'</div>'
+    +'<div><h3>Related tools</h3><div class="related">'+related+'</div></div></div>';
+
+  Array.prototype.forEach.call($("calc").querySelectorAll("input[data-key]"),function(inp){
+    inp.oninput=function(){
+      var val=parseFloat(inp.value); state.vals[t.id][inp.getAttribute("data-key")]=isNaN(val)?0:Math.max(0,val); if(inp.value===""||/[.eE-]$/.test(inp.value)) return;
+      var keep=document.activeElement===inp, id=inp.id, pos=inp.selectionStart;
+      renderCalc();
+      if(keep){ var n=$(id); n.focus(); try{n.setSelectionRange(pos,pos);}catch(e){} }
+    };
+  });
+  Array.prototype.forEach.call($("calc").querySelectorAll("[data-rel]"),function(b){
+    b.onclick=function(){openTool(b.getAttribute("data-rel"),true);};
+  });
+  $("resetBtn").onclick=function(){
+    t.inputs.forEach(function(i){state.vals[t.id][i[0]]=i[3];}); renderCalc();
+  };
+  wireCopyLinks($("calc"));
+  $("copyBtn").onclick=function(){
+    var lines=[t.name+" — Sell Profit Tools (estimate)",r.head[0][0]+": "+r.head[0][1]];
+    r.rows.forEach(function(row){lines.push(row[0]+": "+row[1]);});
+    lines.push("Try it free: "+toolUrl(t));
+    var btn=this;
+    copyText(lines.join("\n"),function(){
+      btn.textContent="Copied ✓";
+      setTimeout(function(){btn.textContent="Copy result summary";},1800);
+    });
+  };
+}
+function openTool(id,scroll){
+  state.tool=id; renderGrid(); renderCalc();
+  if(scroll) $("calc").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("search").oninput=function(){state.q=this.value;renderGrid();};
+$("currency").onchange=function(){
+  CUR=this.value; renderCalc();
+  Array.prototype.forEach.call(document.querySelectorAll(".curSym"),function(s){s.textContent=CUR;});
+  renderProductCheck();
+};
+
+if($("urls"))$("urls").innerHTML=TOOLS.map(function(t){
+  return '<li><span>'+t.name+'</span><code>/tools/'+t.slug+'/</code></li>';
+}).join("");
+function foot(el,cat){
+  $(el).innerHTML=TOOLS.filter(function(t){return t.cat===cat;}).map(function(t){
+    return '<li><button data-foot="'+t.id+'">'+t.name+'</button></li>';
+  }).join("");
+}
+foot("foot1","Marketplace fees");
+$("foot2").innerHTML=TOOLS.filter(function(t){return t.cat!=="Marketplace fees";}).slice(0,5).map(function(t){
+  return '<li><button data-foot="'+t.id+'">'+t.name+'</button></li>';
+}).join("");
+Array.prototype.forEach.call(document.querySelectorAll("[data-foot]"),function(b){
+  b.onclick=function(){openTool(b.getAttribute("data-foot"),true);};
+});
+
+/* ---- Live product check (manual: user opens link, enters price seen) ---- */
+var MARKETS=[
+  {match:/amazon\./i,name:"Amazon",fee:15,note:"Amazon detected — typical referral fee ≈15% (FBA fulfilment is extra; add it under ads & other, or use the Amazon calculator)."},
+  {match:/ebay\./i,name:"eBay",fee:13.6,note:"eBay detected — typical final value fee 13.6% in most categories."},
+  {match:/etsy\./i,name:"Etsy",fee:9.5,note:"Etsy detected — ≈9.5% all-in (6.5% transaction + ≈3% payment processing, before flat fees)."},
+  {match:/myshopify\.com|shopify\./i,name:"Shopify",fee:2.9,note:"Shopify store detected — payment processing ≈2.9% (plan fee not included)."},
+  {match:/leboncoin\.|facebook\.com\/marketplace/i,name:"Local marketplace",fee:0,note:"Local marketplace detected — usually no seller fee for local pickup; enter any fee you actually pay."}
+];
+function detectMarket(url){
+  for(var i=0;i<MARKETS.length;i++){ if(MARKETS[i].match.test(url)) return MARKETS[i]; }
+  return null;
+}
+function pcVal(id){ var n=parseFloat($(id).value); return isNaN(n)?0:n; }
+function productCheckData(){
+  var price=pcVal("pc-price"),cost=pcVal("pc-cost"),shipCharged=pcVal("pc-ship-charged"),
+      shipCost=pcVal("pc-ship-cost"),feePct=pcVal("pc-fee"),other=pcVal("pc-other");
+  var rev=price+shipCharged, fees=rev*feePct/100;
+  var profit=rev-fees-cost-shipCost-other;
+  var margin=rev?profit/rev*100:0;
+  var breakEven=feePct<100?(cost+shipCost+other)/(1-feePct/100)-shipCharged:Infinity;
+  return {price:price,cost:cost,shipCharged:shipCharged,shipCost:shipCost,feePct:feePct,other:other,
+          rev:rev,fees:fees,profit:profit,margin:margin,breakEven:breakEven};
+}
+function renderProductCheck(){
+  var d=productCheckData();
+  var title=$("pc-title").value.trim();
+  var verdict,cls;
+  if(d.profit<=0){ cls="bad"; verdict="✕ Not profitable at these numbers — you would lose "+m(-d.profit)+" per sale. The price would need to be at least "+m(d.breakEven)+" just to break even."; }
+  else if(d.margin<15){ cls="warn"; verdict="△ Profitable, but thin: "+pc(d.margin)+" margin. One return, fee rise or ad cost can erase it — negotiate the cost down or price up."; }
+  else { cls="good"; verdict="✓ Profitable: "+m(d.profit)+" per sale at "+pc(d.margin)+" margin. Verify condition and current fees on the product page, then decide."; }
+  $("pc-head").innerHTML=
+    '<div class="big"><span>Profit per sale</span><b class="'+(d.profit>=0?"pos":"neg")+'">'+m(d.profit)+'</b></div>'
+    +'<div class="big"><span>Margin</span><b class="'+(d.profit>=0?"pos":"neg")+'">'+pc(d.margin)+'</b></div>';
+  $("pc-bar").innerHTML=scoreBarHtml({label:"Margin strength",value:pc(d.margin),
+    pct:Math.max(0,Math.min(100,d.margin*2.5)),cls:d.margin>=15?"":d.margin>0?"warn":"bad"});
+  $("pc-rows").innerHTML=[
+    ["Selling price + shipping charged",m(d.rev)],
+    ["Marketplace / payment fees ("+pc(d.feePct)+")","−"+m(d.fees)],
+    ["Your cost","−"+m(d.cost)],
+    ["Your shipping cost","−"+m(d.shipCost)],
+    ["Ads & other","−"+m(d.other)],
+    ["Profit per sale",m(d.profit),"total"],
+    ["Break-even selling price",isFinite(d.breakEven)?m(d.breakEven):"—"],
+    ["Profit on 10 sales",m(d.profit*10)]
+  ].map(function(row){
+    return '<tr'+(row[2]==="total"?' class="total"':'')+'><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';
+  }).join("");
+  var vEl=$("pc-verdict"); vEl.className="verdict "+cls; vEl.textContent=verdict;
+  var shareText="Product check"+(title?": "+title:"")+" — profit "+m(d.profit)+" per sale ("+pc(d.margin)+" margin) at "+m(d.price)+". Checked free with Sell Profit Tools:";
+  $("pc-share").innerHTML=shareRowHtml("https://sellprofittools.com/#product-check",shareText);
+  wireCopyLinks($("pc-share"));
+}
+function updateProductLink(){
+  var raw=$("pc-link").value.trim();
+  var open=$("pc-open"),badge=$("pc-market"),hint=$("pc-link-hint");
+  var valid=false;
+  try{ var u=new URL(raw); valid=(u.protocol==="http:"||u.protocol==="https:"); }catch(e){ valid=false; }
+  if(valid){
+    open.href=raw; open.classList.remove("disabled");
+    var mk=detectMarket(raw);
+    if(mk){ badge.textContent=mk.name+" link"; badge.className="badge"; hint.textContent=mk.note; }
+    else { badge.textContent="Product link"; badge.className="badge";
+      hint.textContent="Link looks valid. Open it, read the price, and enter it below — nothing is fetched automatically."; }
+  } else {
+    open.href="#"; open.classList.add("disabled");
+    badge.textContent=raw?"Link not recognised":"No link yet"; badge.className="badge grey";
+    hint.textContent=raw?"That does not look like a full product URL yet — paste the complete link including https://"
+      :"The marketplace is detected from the link so the typical fee can be applied in one tap.";
+  }
+}
+["pc-price","pc-cost","pc-ship-charged","pc-ship-cost","pc-fee","pc-other","pc-title"].forEach(function(id){
+  $(id).addEventListener("input",renderProductCheck);
+});
+$("pc-link").addEventListener("input",updateProductLink);
+$("pc-fee-btn").onclick=function(){
+  var mk=detectMarket($("pc-link").value.trim());
+  if(mk){ $("pc-fee").value=mk.fee; renderProductCheck();
+    $("pc-link-hint").textContent="Typical "+mk.name+" fee applied: "+mk.fee+"%. Adjust it if your category or country differs.";
+  } else {
+    $("pc-link-hint").textContent="Paste a product link first — then the typical fee for that marketplace can be applied.";
+  }
+};
+$("pc-copy-title").onclick=function(){
+  var btn=this, title=$("pc-title").value.trim();
+  if(!title){ btn.textContent="Type a title first"; setTimeout(function(){btn.textContent="Copy title";},1600); return; }
+  copyText(title,function(){ btn.textContent="Title copied ✓";
+    setTimeout(function(){btn.textContent="Copy title";},1600); });
+};
+$("pc-copy").onclick=function(){
+  var d=productCheckData(), btn=this;
+  var title=$("pc-title").value.trim(), link=$("pc-link").value.trim();
+  var lines=["Live product check — Sell Profit Tools (manual check, estimate)"];
+  if(title) lines.push("Product: "+title);
+  if(link) lines.push("Link: "+link);
+  lines.push("Price: "+m(d.price)+" · Cost: "+m(d.cost)+" · Fees: "+pc(d.feePct));
+  lines.push("Profit per sale: "+m(d.profit)+" ("+pc(d.margin)+" margin)");
+  lines.push(d.profit>0?"Verdict: profitable":"Verdict: not profitable at these numbers");
+  lines.push("Check yours free: https://sellprofittools.com/#product-check");
+  copyText(lines.join("\n"),function(){ btn.textContent="Copied ✓";
+    setTimeout(function(){btn.textContent="Copy check summary";},1800); });
+};
+
+/* site-level share row (planned public URL) */
+if($("site-share"))$("site-share").innerHTML=shareRowHtml("https://sellprofittools.com/",
+  "Sell Profit Tools — 21 free profit calculators for Amazon, Etsy, eBay and Shopify sellers. Know your real profit before you list:");
+if($("site-share"))wireCopyLinks($("site-share"));
+
+renderChips(); renderGrid(); renderCalc(); updateProductLink(); renderProductCheck();
+</script>
+<nav aria-label="All calculators" style="max-width:1100px;margin:32px auto;padding:20px;font:14px/1.9 system-ui,sans-serif"><strong>All free calculators:</strong><br><a href="/tools/ad-break-even-roas-calculator/">Ad Break Even Roas Calculator</a><a href="/tools/amazon-fba-fee-calculator/">Amazon Fba Fee Calculator</a><a href="/tools/break-even-calculator/">Break Even Calculator</a><a href="/tools/bundle-profit-calculator/">Bundle Profit Calculator</a><a href="/tools/daily-profit-goal-calculator/">Daily Profit Goal Calculator</a><a href="/tools/dimensional-weight-calculator/">Dimensional Weight Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/ebay-fee-calculator/">Ebay Fee Calculator</a><a href="/tools/etsy-fee-calculator/">Etsy Fee Calculator</a><a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a><a href="/tools/marketplace-fee-comparison/">Marketplace Fee Comparison</a><a href="/tools/price-psychology-tester/">Price Psychology Tester</a><a href="/tools/pricing-markup-calculator/">Pricing Markup Calculator</a><a href="/tools/product-winner-checker/">Product Winner Checker</a><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/profit-score-calculator/">Profit Score Calculator</a><a href="/tools/return-rate-calculator/">Return Rate Calculator</a><a href="/tools/roas-calculator/">Roas Calculator</a><a href="/tools/amazon-fba-fee-changes-2027-calculator/">Amazon FBA Fee Changes 2027 Calculator</a><a href="/tools/etsy-vs-payhip-gumroad-calculator/">Etsy vs Payhip vs Gumroad Calculator</a><a href="/tools/eu-e-invoicing-readiness-checker/">EU E-Invoicing Readiness Checker</a><br><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>Bookmark this page (Ctrl+D / Cmd+D) to come back fast.</span></nav>
+<script>(function(){try{var k="spt:visits",n=(parseInt(localStorage.getItem(k)||"0",10)+1);localStorage.setItem(k,String(n));localStorage.setItem("spt:last",location.pathname);if(n===3){var d=document.createElement("div");d.textContent="Tip: bookmark Sell Profit Tools (Ctrl+D) — your calculators will be one tap away next time.";d.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:99;background:#0c2233;color:#fff;padding:14px 16px;border-radius:12px;font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.3)";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},9000);}}catch(e){}})();</script>
+</body>
+</html>

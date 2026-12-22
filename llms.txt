@@ -1,0 +1,19 @@
+# Sell Profit Tools
+> Free profit calculators for Amazon, Etsy, eBay and Shopify sellers. Know your real profit before you list.
+
+## Calculators
+- [Amazon FBA Fee Calculator](https://sellprofittools.com/tools/amazon-fba-fee-calculator/): referral, fulfilment and profit per unit
+- [Etsy Fee Calculator](https://sellprofittools.com/tools/etsy-fee-calculator/): listing, transaction and processing fees
+- [eBay Fee Calculator](https://sellprofittools.com/tools/ebay-fee-calculator/): final value fee and profit
+- [Profit Margin Calculator](https://sellprofittools.com/tools/profit-margin-calculator/): gross, net and markup
+- [Marketplace Fee Comparison](https://sellprofittools.com/tools/marketplace-fee-comparison/): Amazon vs eBay vs Etsy vs Shopify
+- [EU Landed Cost Calculator](https://sellprofittools.com/tools/eu-landed-cost-calculator/)
+- [UK Landed Cost Calculator](https://sellprofittools.com/tools/uk-landed-cost-calculator/)
+- [USA Landed Cost Calculator](https://sellprofittools.com/tools/usa-landed-cost-calculator/)
+- [Import Landed Cost Calculator](https://sellprofittools.com/tools/import-landed-cost-calculator/)
+- [ROAS Calculator](https://sellprofittools.com/tools/roas-calculator/)
+- [Break-Even Calculator](https://sellprofittools.com/tools/break-even-calculator/)
+
+## About
+- [About](https://sellprofittools.com/about/)
+- [Contact](https://sellprofittools.com/contact/)

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Landed Cost Calculator — £135 Rule, Duty &amp; VAT | Sell Profit Tools</title>
+<meta name="description" content="Free UK landed cost calculator for Great Britain: consignments of £135 or less pay no customs duty and UK VAT at point of sale; over £135 pay UK Trade Tariff duty plus import VAT. Estimate your true cost before you reprice.">
+<link rel="canonical" href="https://sellprofittools.com/tools/uk-landed-cost-calculator/">
+<meta property="og:title" content="UK Landed Cost Calculator — £135 Rule, Duty &amp; VAT | Sell Profit Tools">
+<meta property="og:description" content="Free UK landed cost calculator for Great Britain: consignments of £135 or less pay no customs duty and UK VAT at point of sale; over £135 pay UK Trade Tariff duty plus import VAT. Estimate your true cost before you reprice.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sell Profit Tools">
+<meta property="og:url" content="https://sellprofittools.com/tools/uk-landed-cost-calculator/">
+<meta property="og:image" content="https://sellprofittools.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Free UK landed cost calculator for Great Britain: consignments of £135 or less pay no customs duty and UK VAT at point of sale; over £135 pay UK Trade Tariff duty plus import VAT. Estimate your true cost before you reprice." />
+<meta name="twitter:title" content="UK Landed Cost Calculator — £135 Rule, Duty &amp; VAT | Sell Profit Tools" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3205674694887038" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64YRGS50BM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-64YRGS50BM');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Landed Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"url":"https://sellprofittools.com/tools/uk-landed-cost-calculator/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the UK £135 rule?","acceptedAnswer":{"@type":"Answer","text":"For goods sent to Great Britain (England, Scotland and Wales) from outside the UK, a consignment with an intrinsic goods value of £135 or less pays no customs duty (excise goods excepted) and UK VAT is charged at the point of sale by the seller or, where one is involved, the online marketplace — not at the border. The £135 test is on the whole consignment, excluding transport and insurance shown separately, not per item."}},{"@type":"Question","name":"What happens over £135?","acceptedAnswer":{"@type":"Answer","text":"Normal import rules apply. Customs duty is charged at the UK Trade Tariff rate for your commodity code on the customs value (goods plus postage, packaging and insurance), and import VAT is charged on that total plus the duty. A carrier handling fee may also be charged to collect the charges."}},{"@type":"Question","name":"Which VAT rate applies?","acceptedAnswer":{"@type":"Answer","text":"The standard UK VAT rate is 20% for most goods. Some goods are reduced-rated at 5% or zero-rated at 0%. Select the rate that applies to your product in the calculator."}},{"@type":"Question","name":"Is the £135 duty relief ending?","acceptedAnswer":{"@type":"Answer","text":"The government has announced the £135 customs duty relief will be removed, with regulations to be made by October 2028 at the latest. That is a future change — as checked on 15 December 2026 the £135 relief is still the current rule and this calculator uses it."}},{"@type":"Question","name":"Does this calculator cover Northern Ireland?","acceptedAnswer":{"@type":"Answer","text":"No. Northern Ireland follows additional rules for goods movements under the Windsor Framework. This calculator estimates Great Britain (England, Scotland and Wales) consignments only."}}]}</script>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;line-height:1.55;color:#14213d}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}.card{background:#f4f7fb;border:1px solid #d7e0ee;border-radius:12px;padding:16px;margin:18px 0}.row{display:flex;justify-content:space-between;border-bottom:1px solid #dde5f0;padding:7px 0}.total{font-size:20px;font-weight:800}.warn{background:#fff7e6;border-color:#f0d48a}.small{font-size:13px;color:#52627a}a{color:#0e7c5b}</style></head>
+<body>
+<p><a href="/">Sell Profit Tools</a> › <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> › UK Landed Cost Calculator</p>
+<h1>UK Landed Cost Calculator</h1>
+<p>Selling from outside the UK to customers in <strong>Great Britain</strong>? A consignment worth <strong>£135 or less</strong> pays <strong>no customs duty</strong> and UK VAT is charged at the point of sale by you or your marketplace. Over £135, duty at the UK Trade Tariff rate plus import VAT apply at the border. Estimate your true landed cost before you reprice. Free, no sign-up.</p>
+<label>Goods value — intrinsic value of the whole consignment (£)</label><input id="goods" type="number" min="0" step="0.01" value="100">
+<label>Shipping / postage + insurance (£, shown separately)</label><input id="shipping" type="number" min="0" step="0.01" value="10">
+<label>Duty preset (examples only — verify your commodity code in the UK Trade Tariff)</label>
+<select id="preset">
+<option value="custom">Enter my own duty rate below</option>
+<option value="12">Clothing — example 12%</option>
+<option value="16">Trainers / footwear — example 16%</option>
+<option value="0">Duty-free / preferential rate — 0%</option>
+</select>
+<label>Customs duty rate (%, used only if goods value is over £135)</label><input id="dutyPct" type="number" min="0" step="0.1" value="12">
+<label>UK VAT rate</label><select id="vat"><option value="20" selected>Standard — 20%</option><option value="5">Reduced — 5%</option><option value="0">Zero-rated — 0%</option></select>
+<label>Carrier handling fee (£, optional)</label><input id="handling" type="number" min="0" step="0.01" value="0">
+<div class="card" id="out" aria-live="polite"></div>
+<div class="card warn"><strong>How it works:</strong> the £135 test is on the intrinsic value of the <em>whole consignment</em> (goods only, excluding transport/insurance shown separately), not per item. Goods ≤ £135: no customs duty (excise goods excepted); VAT is charged at the point of sale by the seller or marketplace, estimated here on goods + shipping. Goods &gt; £135: duty at your UK Trade Tariff rate on goods + postage/packaging + insurance, then import VAT on that total + duty. The carrier handling fee is added as entered. Northern Ireland has additional rules and is not covered here.</div>
+<p class="small">Worked examples: (a) £100 goods + £10 shipping, 20% VAT (≤ £135) = £0 duty + £22.00 VAT on £110 = £132.00 total. (b) £200 goods + £20 shipping, 12% duty, 20% VAT = £26.40 duty on £220 + £49.28 VAT on £246.40 = £295.68 total.</p>
+<h2>FAQ</h2>
+<details><summary>What is the £135 rule?</summary><p>Consignments sent to Great Britain with an intrinsic goods value of £135 or less pay no customs duty (excise excepted) and UK VAT is charged at the point of sale by the seller or online marketplace, not at the border. The test is per consignment, excluding separately shown transport and insurance.</p></details>
+<details><summary>What happens over £135?</summary><p>Duty at the UK Trade Tariff rate for your commodity code on goods + postage, packaging and insurance, plus import VAT on that total + duty, plus any carrier handling fee.</p></details>
+<details><summary>Which VAT rate applies?</summary><p>Standard 20% for most goods; some goods are 5% reduced-rated or 0% zero-rated. Select your product's rate above.</p></details>
+<details><summary>Is the £135 duty relief ending?</summary><p>Removal has been announced, with regulations by October 2028 at the latest — a future change, not the current rule. This calculator still applies the relief.</p></details>
+<details><summary>Is this customs or tax advice?</summary><p>No — estimate only. Rules checked against GOV.UK guidance on 15 December 2026. Northern Ireland is excluded (additional Windsor Framework rules). Verify your commodity code, duty rate and VAT treatment with a customs broker or tax adviser.</p></details>
+<h2>Related calculators</h2>
+<p><a href="/tools/eu-landed-cost-calculator/">EU Landed Cost Calculator</a> · <a href="/tools/usa-landed-cost-calculator/">USA Landed Cost Calculator</a> · <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> · <a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a> · <a href="/tools/etsy-fee-calculator/">Etsy Fee Calculator</a> · <a href="/">All calculators</a></p>
+<script>
+const gbp=n=>'£'+n.toFixed(2);
+document.getElementById('preset').addEventListener('change',e=>{
+ if(e.target.value==='custom')return;
+ document.getElementById('dutyPct').value=e.target.value; calc();
+});
+function calc(){
+ const goods=+document.getElementById('goods').value||0, shipping=+document.getElementById('shipping').value||0;
+ const dutyPct=(+document.getElementById('dutyPct').value||0)/100;
+ const vatRate=(+document.getElementById('vat').value||0)/100;
+ const handling=+document.getElementById('handling').value||0;
+ const low=goods<=135;
+ const customsValue=goods+shipping;
+ const duty=low?0:customsValue*dutyPct;
+ const vatBase=customsValue+duty;
+ const vat=vatBase*vatRate;
+ const charges=duty+vat+handling;
+ const total=goods+shipping+charges;
+ document.getElementById('out').innerHTML=
+  '<div class="row"><span>Regime</span><b>'+(low?'≤ £135 — no duty, VAT at point of sale':'> £135 — duty + import VAT at border')+'</b></div>'+
+  '<div class="row"><span>Customs duty'+(low?' (relief applies)':' on '+gbp(customsValue))+'</span><b>'+gbp(duty)+'</b></div>'+
+  '<div class="row"><span>'+(low?'UK VAT at point of sale':'Import VAT')+' on '+gbp(vatBase)+'</span><b>'+gbp(vat)+'</b></div>'+
+  (handling?'<div class="row"><span>Carrier handling fee</span><b>'+gbp(handling)+'</b></div>':'')+
+  '<div class="row"><span>Total charges</span><b>'+gbp(charges)+'</b></div>'+
+  '<div class="row total"><span>Landed total</span><span>'+gbp(total)+'</span></div>'+
+  '<p class="small">Charges are '+(goods>0?(charges/goods*100).toFixed(1):'0')+'% of goods value. '+(low?'VAT is accounted for by the seller or marketplace at checkout, not collected at the border.':'Duty and import VAT are collected when the goods enter Great Britain, unless postponed VAT accounting or a duty-paid arrangement applies.')+'</p>';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body></html>

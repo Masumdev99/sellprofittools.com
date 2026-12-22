@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sellprofittools.com/sitemap.xml

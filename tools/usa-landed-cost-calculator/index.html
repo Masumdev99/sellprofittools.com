@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USA Landed Cost Calculator — Duty, Section 301/232, MPF &amp; HMF | Sell Profit Tools</title>
+<meta name="description" content="Free USA landed cost calculator: base duty plus Section 301 and Section 232 additional tariffs, MPF (0.3464%, min $34.58, max $670.86) and HMF 0.125% ocean fee. No $800 de minimis — estimate your true US import cost.">
+<link rel="canonical" href="https://sellprofittools.com/tools/usa-landed-cost-calculator/">
+<meta property="og:title" content="USA Landed Cost Calculator — Duty, Section 301/232, MPF &amp; HMF | Sell Profit Tools">
+<meta property="og:description" content="Free USA landed cost calculator: base duty plus Section 301 and Section 232 additional tariffs, MPF (0.3464%, min $34.58, max $670.86) and HMF 0.125% ocean fee. No $800 de minimis — estimate your true US import cost.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sell Profit Tools">
+<meta property="og:url" content="https://sellprofittools.com/tools/usa-landed-cost-calculator/">
+<meta property="og:image" content="https://sellprofittools.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Free USA landed cost calculator: base duty plus Section 301 and Section 232 additional tariffs, MPF (0.3464%, min $34.58, max $670.86) and HMF 0.125% ocean fee. No $800 de minimis — estimate your true US import cost." />
+<meta name="twitter:title" content="USA Landed Cost Calculator — Duty, Section 301/232, MPF &amp; HMF | Sell Profit Tools" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3205674694887038" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64YRGS50BM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-64YRGS50BM');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"USA Landed Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://sellprofittools.com/tools/usa-landed-cost-calculator/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the $800 US de minimis exemption still available?","acceptedAnswer":{"@type":"Answer","text":"No. Duty-free de minimis treatment for commercial shipments of $800 or less has been suspended for all countries since 29 August 2025 (Executive Order 14324, continued by Executive Order 14388 of 20 February 2026). CBP collects applicable duties and fees on these shipments. Bona fide gifts and traveler articles are separate exemptions."}},{"@type":"Question","name":"What is the MPF fee on US imports?","acceptedAnswer":{"@type":"Answer","text":"The Merchandise Processing Fee is 0.3464% of entered value on a formal entry, minimum $34.58 and maximum $670.86 per entry for entries from 1 October 2026 (FY2027). Automated informal entries pay a flat $2.77. Limits are adjusted for inflation each 1 October."}},{"@type":"Question","name":"What is the HMF fee?","acceptedAnswer":{"@type":"Answer","text":"The Harbor Maintenance Fee is 0.125% of cargo value, charged only on commercial cargo unloaded from a vessel at a covered US port — ocean shipments. Air, truck and rail imports do not pay it. There is no minimum or maximum."}},{"@type":"Question","name":"How do Section 301 tariffs on China work?","acceptedAnswer":{"@type":"Answer","text":"Section 301 adds duty on top of the normal rate: 25% on Lists 1, 2 and 3, 7.5% on List 4A, 25% to 100% on strategic-sector lines. Since 24 July 2026 a separate Section 301 forced-labor duty of 10% or 12.5% also applies to goods from 60 economies, China at 12.5%, with product exemptions. Check your HTS code in Chapter 99."}},{"@type":"Question","name":"What are Section 232 tariffs?","acceptedAnswer":{"@type":"Answer","text":"Section 232 duties apply to listed steel, aluminum and copper articles and derivatives — mainly 50% or 25% on full customs value since 6 April 2026 — plus other programs such as cars and auto parts at 25%. Whether your product is covered depends on its HTS code in the Chapter 99 annex lists."}}]}</script>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;line-height:1.55;color:#14213d}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}.card{background:#f4f7fb;border:1px solid #d7e0ee;border-radius:12px;padding:16px;margin:18px 0}.row{display:flex;justify-content:space-between;border-bottom:1px solid #dde5f0;padding:7px 0}.total{font-size:20px;font-weight:800}.warn{background:#fff7e6;border-color:#f0d48a}.small{font-size:13px;color:#52627a}a{color:#0e7c5b}</style></head>
+<body>
+<p><a href="/">Sell Profit Tools</a> › <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> › USA Landed Cost Calculator</p>
+<h1>USA Landed Cost Calculator</h1>
+<p>Importing into the USA? The <strong>$800 duty-free de minimis exemption is suspended</strong> for commercial shipments from all countries since 29 August 2025 — even small parcels now pay duty. Estimate your true landed cost: base duty, Section 301 / Section 232 additional tariffs, the MPF customs fee and the ocean HMF fee. Free, no sign-up.</p>
+<label>Goods value — customs (entered) value ($)</label><input id="goods" type="number" min="0" step="0.01" value="10000">
+<label>International shipping + insurance ($)</label><input id="shipping" type="number" min="0" step="0.01" value="800">
+<label>Units in shipment (for per-unit cost)</label><input id="units" type="number" min="1" step="1" value="500">
+<label>Tariff preset (sets the fields below — verify your HTS code)</label>
+<select id="preset">
+<option value="none">No additional tariff — base duty only</option>
+<option value="301list123">China Section 301 List 1/2/3 — +25%</option>
+<option value="301list4a">China Section 301 List 4A — +7.5%</option>
+<option value="301chinafl">China List 1/2/3 + forced-labor duty — +25% +12.5%</option>
+<option value="fl125">Forced-labor duty only (60 economies) — +12.5%</option>
+<option value="fl10">Forced-labor duty only — +10%</option>
+<option value="232_50">Section 232 steel/aluminum/copper Annex I-A — +50%</option>
+<option value="232_25">Section 232 derivatives Annex I-B — +25%</option>
+</select>
+<label>Base duty rate — Column 1 / MFN (%)</label><input id="baseDuty" type="number" min="0" step="0.1" value="0">
+<label>Section 301 additional duty (%)</label><input id="s301" type="number" min="0" step="0.1" value="0">
+<label>Section 232 additional duty (%)</label><input id="s232" type="number" min="0" step="0.1" value="0">
+<label>Other additional duty (%)</label><input id="otherDuty" type="number" min="0" step="0.1" value="0">
+<label>Entry type</label><select id="entry"><option value="formal">Formal entry (generally over $2,500)</option><option value="informal">Informal entry, automated (generally $2,500 or less)</option></select>
+<label>Transport mode</label><select id="mode"><option value="ocean">Ocean — HMF 0.125% applies</option><option value="air">Air / truck / rail — no HMF</option></select>
+<label>Customs broker + other fees ($, optional estimate)</label><input id="broker" type="number" min="0" step="0.01" value="0">
+<div class="card" id="out" aria-live="polite"></div>
+<div class="card warn"><strong>How it works:</strong> duty and additional tariffs are estimated on the entered (customs) value of the goods — US customs value normally excludes international freight and insurance when shown separately. MPF formal entry = 0.3464% of value, clamped between $34.58 and $670.86 per entry (FY2027, from 1 Oct 2026); automated informal entry = $2.77 flat. HMF = 0.125% of value, ocean only, no cap. Presets are starting points only — your real rate depends on your HTS code, origin and Chapter 99 exemptions.</div>
+<p class="small">Worked example: $10,000 goods, $800 shipping, 500 units, 0% base duty, China Section 301 List 3 (+25%) plus forced-labor duty (+12.5%), formal ocean entry = $3,750 duty + $34.64 MPF + $12.50 HMF = $3,797.14 charges; $14,597.14 landed total; $29.19 per unit.</p>
+<h2>FAQ</h2>
+<details><summary>Is the $800 de minimis exemption still available?</summary><p>No for commercial shipments. Suspended for all countries since 29 August 2025 (E.O. 14324, continued by E.O. 14388, 20 Feb 2026); CBP collects duties and fees. Gifts and traveler articles are separate.</p></details>
+<details><summary>What is MPF?</summary><p>Merchandise Processing Fee: 0.3464% of entered value on formal entries, min $34.58 / max $670.86 per entry from 1 Oct 2026; $2.77 flat for automated informal entries. Adjusted each 1 October.</p></details>
+<details><summary>What is HMF?</summary><p>Harbor Maintenance Fee: 0.125% of cargo value, ocean shipments only, no minimum or maximum.</p></details>
+<details><summary>Section 301 vs Section 232?</summary><p>Section 301 is country-based (mainly China lists at 25% / 7.5%, plus the 2026 forced-labor duty of 10% or 12.5% on 60 economies). Section 232 is product-based (steel/aluminum/copper mainly 50% or 25% on full value, cars/parts 25%). Both stack on top of base duty where they apply, subject to exemptions.</p></details>
+<details><summary>Is this customs or tax advice?</summary><p>No — estimate only. Rules checked against CBP / Federal Register / USTR sources on 15 December 2026. Tariff actions change often; verify your HTS classification and current Chapter 99 notes with a customs broker before shipping.</p></details>
+<h2>Related calculators</h2>
+<p><a href="/tools/eu-landed-cost-calculator/">EU Landed Cost Calculator</a> · <a href="/tools/uk-landed-cost-calculator/">UK Landed Cost Calculator</a> · <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> · <a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a> · <a href="/tools/amazon-fba-fee-calculator/">Amazon FBA Fee Calculator</a> · <a href="/">All calculators</a></p>
+<script>
+const usd=n=>'$'+n.toFixed(2);
+const presets={none:[0,0], '301list123':[25,0], '301list4a':[7.5,0], '301chinafl':[37.5,0], fl125:[12.5,0], fl10:[10,0], '232_50':[0,50], '232_25':[0,25]};
+document.getElementById('preset').addEventListener('change',e=>{
+ const p=presets[e.target.value]; if(!p)return;
+ document.getElementById('s301').value=p[0]; document.getElementById('s232').value=p[1]; calc();
+});
+function calc(){
+ const goods=+document.getElementById('goods').value||0, shipping=+document.getElementById('shipping').value||0;
+ const units=Math.max(1,Math.round(+document.getElementById('units').value||1));
+ const base=(+document.getElementById('baseDuty').value||0)/100;
+ const s301=(+document.getElementById('s301').value||0)/100;
+ const s232=(+document.getElementById('s232').value||0)/100;
+ const other=(+document.getElementById('otherDuty').value||0)/100;
+ const broker=+document.getElementById('broker').value||0;
+ const dutyBase=goods*base, duty301=goods*s301, duty232=goods*s232, dutyOther=goods*other;
+ const duty=dutyBase+duty301+duty232+dutyOther;
+ const mpf=document.getElementById('entry').value==='informal'?2.77:Math.min(670.86,Math.max(34.58,goods*0.003464));
+ const hmf=document.getElementById('mode').value==='ocean'?goods*0.00125:0;
+ const charges=duty+mpf+hmf+broker;
+ const total=goods+shipping+charges;
+ document.getElementById('out').innerHTML=
+  '<div class="row"><span>Base duty</span><b>'+usd(dutyBase)+'</b></div>'+
+  '<div class="row"><span>Section 301 additional duty</span><b>'+usd(duty301)+'</b></div>'+
+  '<div class="row"><span>Section 232 additional duty</span><b>'+usd(duty232)+'</b></div>'+
+  (dutyOther?'<div class="row"><span>Other additional duty</span><b>'+usd(dutyOther)+'</b></div>':'')+
+  '<div class="row"><span>MPF customs fee</span><b>'+usd(mpf)+'</b></div>'+
+  '<div class="row"><span>HMF harbor fee'+(hmf?'':' (not ocean)')+'</span><b>'+usd(hmf)+'</b></div>'+
+  (broker?'<div class="row"><span>Broker / other fees</span><b>'+usd(broker)+'</b></div>':'')+
+  '<div class="row"><span>Total charges</span><b>'+usd(charges)+'</b></div>'+
+  '<div class="row total"><span>Landed total</span><span>'+usd(total)+'</span></div>'+
+  '<div class="row"><span>Landed cost per unit ('+units+' units)</span><b>'+usd(total/units)+'</b></div>'+
+  '<p class="small">Charges are '+(goods>0?(charges/goods*100).toFixed(1):'0')+'% of goods value. No $800 de minimis: duty applies from the first dollar on commercial shipments.</p>';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body></html>

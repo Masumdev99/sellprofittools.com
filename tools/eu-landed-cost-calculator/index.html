@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU Landed Cost Calculator — €3 Duty + €2 Handling Fee | Sell Profit Tools</title>
+<meta name="description" content="Free EU landed cost calculator for non-EU sellers: €3 customs duty per item on parcels up to €150, €2 Union handling fee per item, plus destination VAT. See your true cost before you reprice.">
+<link rel="canonical" href="https://sellprofittools.com/tools/eu-landed-cost-calculator/">
+<meta property="og:title" content="EU Landed Cost Calculator — €3 Duty + €2 Handling Fee | Sell Profit Tools">
+<meta property="og:description" content="Free EU landed cost calculator for non-EU sellers: €3 customs duty per item on parcels up to €150, €2 Union handling fee per item, plus destination VAT. See your true cost before you reprice.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sell Profit Tools">
+<meta property="og:url" content="https://sellprofittools.com/tools/eu-landed-cost-calculator/">
+<meta property="og:image" content="https://sellprofittools.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="Free EU landed cost calculator for non-EU sellers: €3 customs duty per item on parcels up to €150, €2 Union handling fee per item, plus destination VAT. See your true cost before you reprice." />
+<meta name="twitter:title" content="EU Landed Cost Calculator — €3 Duty + €2 Handling Fee | Sell Profit Tools" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3205674694887038" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64YRGS50BM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-64YRGS50BM');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EU Landed Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"url":"https://sellprofittools.com/tools/eu-landed-cost-calculator/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the EU €3 customs duty?","acceptedAnswer":{"@type":"Answer","text":"From 1 July 2026 the EU removed the €150 duty exemption. Distance-sale consignments with an intrinsic value up to €150 pay a temporary flat customs duty of €3 per item (per tariff-classification line), scheduled until 1 July 2028."}},{"@type":"Question","name":"What is the EU €2 handling fee?","acceptedAnswer":{"@type":"Answer","text":"From 1 November 2026 a Union handling fee of €2 per item applies to goods sold in distance sales from outside the EU to EU consumers, whatever the value of the goods. It is charged on top of the €3 duty where that applies."}},{"@type":"Question","name":"Is the €3 duty per parcel or per item?","acceptedAnswer":{"@type":"Answer","text":"Per item, meaning per tariff-classification line. Five identical T-shirts are one item (€3); three T-shirts and a watch are two items (€6). The €2 handling fee works the same way."}},{"@type":"Question","name":"Does VAT apply on top of the €3 duty and €2 fee?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both charges form part of the taxable amount for VAT, so destination VAT is estimated on goods plus shipping plus duty plus handling."}},{"@type":"Question","name":"What happens above €150?","acceptedAnswer":{"@type":"Answer","text":"Above €150 intrinsic value the flat €3 duty does not apply; normal customs duty rates apply instead. The €2 handling fee still applies per item. Enter your normal duty rate in the calculator."}}]}</script>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;line-height:1.55;color:#14213d}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box}.card{background:#f4f7fb;border:1px solid #d7e0ee;border-radius:12px;padding:16px;margin:18px 0}.row{display:flex;justify-content:space-between;border-bottom:1px solid #dde5f0;padding:7px 0}.total{font-size:20px;font-weight:800}.warn{background:#fff7e6;border-color:#f0d48a}.small{font-size:13px;color:#52627a}a{color:#0e7c5b}</style></head>
+<body>
+<p><a href="/">Sell Profit Tools</a> › <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> › EU Landed Cost Calculator</p>
+<h1>EU Landed Cost Calculator</h1>
+<p>Selling from outside the EU to EU consumers? Since <strong>1 July 2026</strong> parcels up to €150 pay a flat <strong>€3 customs duty per item</strong>, and since <strong>1 November 2026</strong> a <strong>€2 Union handling fee per item</strong> applies at any value — plus destination VAT on top. Estimate your true landed cost before you reprice. Free, no sign-up.</p>
+<label>Goods value — intrinsic value (€)</label><input id="goods" type="number" min="0" step="0.01" value="100">
+<label>Shipping included in customs value (€)</label><input id="shipping" type="number" min="0" step="0.01" value="0">
+<label>Items (tariff-classification lines, not quantity)</label><input id="lines" type="number" min="1" step="1" value="1">
+<label>Destination VAT rate (%)</label><input id="vat" type="number" min="0" step="0.1" value="19">
+<label>VAT route</label><select id="ioss"><option value="no">Non-IOSS — VAT may be collected on delivery</option><option value="yes">IOSS — VAT collected at checkout</option></select>
+<label>Normal duty rate if goods value is over €150 (%)</label><input id="dutyPct" type="number" min="0" step="0.1" value="0">
+<label><input id="door" type="checkbox" style="width:auto"> Add possible €8 France door fee if charges are unpaid (carrier example)</label>
+<div class="card" id="out" aria-live="polite"></div>
+<div class="card warn"><strong>How it works:</strong> goods ≤ €150: €3 duty per item + €2 handling per item. Goods &gt; €150: normal duty % applies instead of the €3 flat duty; €2 handling per item still applies. VAT is estimated on goods + shipping + duty + handling. IOSS changes <em>where</em> VAT is collected, not the amount in this estimate.</div>
+<p class="small">Worked example: €100 goods, 1 item, 19% VAT (Germany), no shipping = €3 duty + €2 handling + €19.95 VAT = €24.95 charges; €124.95 total. On a €10 item the €5 fixed charges alone are 50% of the price — check low-value listings first.</p>
+<h2>FAQ</h2>
+<details><summary>What is the EU €3 customs duty?</summary><p>From 1 July 2026 the EU removed the €150 duty exemption. Distance-sale consignments up to €150 intrinsic value pay a temporary flat €3 duty per item, scheduled until 1 July 2028 (Council Regulation (EU) 2026/382).</p></details>
+<details><summary>What is the €2 handling fee?</summary><p>From 1 November 2026, €2 per item on distance sales from outside the EU, whatever the value, on top of the €3 duty where it applies (Delegated Regulation (EU) 2026/2152).</p></details>
+<details><summary>Per parcel or per item?</summary><p>Per item = per tariff-classification line. Five identical T-shirts: one item. T-shirts plus a watch: two items.</p></details>
+<details><summary>Is this customs or tax advice?</summary><p>No — estimate only. Rates checked against European Commission / Council guidance on 15 December 2026. Verify your case with a customs broker or tax adviser.</p></details>
+<h2>Related calculators</h2>
+<p><a href="/tools/usa-landed-cost-calculator/">USA Landed Cost Calculator</a> · <a href="/tools/uk-landed-cost-calculator/">UK Landed Cost Calculator</a> · <a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a> · <a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a> · <a href="/tools/etsy-fee-calculator/">Etsy Fee Calculator</a> · <a href="/tools/eu-e-invoicing-readiness-checker/">EU E-Invoicing Readiness Checker</a> · <a href="/">All calculators</a></p>
+<script>
+const eur=n=>'€'+n.toFixed(2);
+function calc(){
+ const goods=+document.getElementById('goods').value||0, shipping=+document.getElementById('shipping').value||0;
+ const lines=Math.max(1,Math.round(+document.getElementById('lines').value||1));
+ const vatRate=(+document.getElementById('vat').value||0)/100;
+ const dutyPct=(+document.getElementById('dutyPct').value||0)/100;
+ const door=document.getElementById('door').checked?8:0;
+ const duty=goods<=150?3*lines:(goods+shipping)*dutyPct;
+ const handling=2*lines;
+ const vatBase=goods+shipping+duty+handling;
+ const vat=vatBase*vatRate;
+ const charges=duty+handling+vat+door;
+ const total=goods+shipping+charges;
+ document.getElementById('out').innerHTML=
+  '<div class="row"><span>Customs duty '+(goods<=150?'(€3 × '+lines+' item)':'(normal rate)')+'</span><b>'+eur(duty)+'</b></div>'+
+  '<div class="row"><span>Union handling fee (€2 × '+lines+')</span><b>'+eur(handling)+'</b></div>'+
+  '<div class="row"><span>VAT on '+eur(vatBase)+'</span><b>'+eur(vat)+'</b></div>'+
+  (door?'<div class="row"><span>Possible door fee</span><b>'+eur(door)+'</b></div>':'')+
+  '<div class="row"><span>Total charges</span><b>'+eur(charges)+'</b></div>'+
+  '<div class="row total"><span>Landed total</span><span>'+eur(total)+'</span></div>'+
+  '<p class="small">Charges are '+(goods>0?(charges/goods*100).toFixed(1):'0')+'% of goods value. '+(document.getElementById('ioss').value==='yes'?'IOSS: VAT collected at checkout.':'Non-IOSS: VAT may be collected on delivery.')+'</p>';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body></html>
