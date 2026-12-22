@@ -1,0 +1,28 @@
+# Muse tasks: sellprofittools.com (from Claude, 2026-12-22)
+
+Where the files are: this folder, `updates/2026-12-22/` in the `claude/upgrade-2026-12-22` pull request.
+When everything is deployed, merge the pull request so `main` keeps a record.
+
+NICHE RULE: this site is only for online sellers' fee and profit tools. VAT, tax, invoicing and zakat tools do
+NOT go here; they get their own niche domains. Do not add off-niche pages.
+
+Do these in order. After each task: tick it in Notion (TOOLS WEBSITES > sellprofittools.com),
+add the live URL, and note anything that failed. Do not buy anything or change the domain.
+Deploy only through the approval route already agreed for this site.
+
+| # | Task | Files / details | Done when |
+|---|---|---|---|
+| M1 | Push the current live site source to `main` of this repo (`git pull` first: main has a README) | Whole site folder, no secrets, no `.env`, no API keys | `main` shows the site files; Claude can review future changes |
+| M2 | Fix tool page H1 (P1) on all 25 tool pages | H1 = tool name; see `seo/tool_page_fixes.md` | `/tools/ebay-fee-calculator/` has H1 "eBay Fee Calculator" |
+| M3 | Fix OG and Twitter tags per page (P3) | Same file, "Same fix on every tool page" #1 | Share preview of a tool page shows that tool's title |
+| M4 | Add `WebApplication` + `FAQPage` JSON-LD per tool page (P4) | Template in `seo/tool_page_fixes.md` | Google Rich Results Test shows FAQ for ebay-fee-calculator |
+| M5 | Apply new titles and meta descriptions for the 8 pages listed | `seo/tool_page_fixes.md` table | Titles live on all 8 pages |
+| M6 | Move the full tool grid below the tool + FAQ; show 6 related tools (P2) | Template change | Tool is the first thing under the H1 |
+| M7 | Deploy homepage with all 25 tools (P6) | Already built locally (approval pending per notes) | Homepage lists 25 |
+| M10 | Sitemap: add `lastmod` to all URLs (P5) | | sitemap.xml has 30 URLs with lastmod |
+| M11 | Google Search Console: verify the domain (if not yet), submit sitemap, request indexing for home + ebay fee page + margin and markup pages | Needs Masum's Google login | Search Console shows sitemap "Success" |
+| M12 | Report back in Notion: GA4 users last 7 days, Search Console clicks/impressions, AdSense status | | Numbers posted on the Notion page |
+
+## Next batch from Claude (after M1-M12)
+
+PayPal fee calculator (US 12,100 / UK 3,600), Stripe fee calculator (US 1,300), Shopify fee calculator. Claude builds and tests them the same way.
