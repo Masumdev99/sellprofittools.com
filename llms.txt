@@ -8,6 +8,7 @@
 - [Profit Margin Calculator](https://sellprofittools.com/tools/profit-margin-calculator/): gross, net and markup
 - [Marketplace Fee Comparison](https://sellprofittools.com/tools/marketplace-fee-comparison/): Amazon vs eBay vs Etsy vs Shopify
 - [EU Landed Cost Calculator](https://sellprofittools.com/tools/eu-landed-cost-calculator/)
+- [EU Duty Order Checker](https://sellprofittools.com/tools/eu-duty-order-checker/): €3 duty and €2 handling fee for every order in a Shopify export
 - [UK Landed Cost Calculator](https://sellprofittools.com/tools/uk-landed-cost-calculator/)
 - [USA Landed Cost Calculator](https://sellprofittools.com/tools/usa-landed-cost-calculator/)
 - [Import Landed Cost Calculator](https://sellprofittools.com/tools/import-landed-cost-calculator/)

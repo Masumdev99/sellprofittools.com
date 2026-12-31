@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>EU €3 Duty Checker for Shopify Orders | Sell Profit Tools</title>
+<link rel="canonical" href="https://sellprofittools.com/tools/eu-duty-order-checker/">
+<meta property="og:title" content="EU €3 Duty Checker for Shopify Orders | Sell Profit Tools"><meta property="og:description" content="Check all your EU orders at once. Load a Shopify orders export to see the €3 customs duty and €2 handling fee per order, and whether your carrier billed too much. Free.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sell Profit Tools"><meta property="og:url" content="https://sellprofittools.com/tools/eu-duty-order-checker/">
+<meta property="og:image" content="https://sellprofittools.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EU €3 Duty Checker for Shopify Orders | Sell Profit Tools"><meta name="twitter:description" content="Check all your EU orders at once. Load a Shopify orders export to see the €3 customs duty and €2 handling fee per order, and whether your carrier billed too much. Free.">
+<!-- No ad script here on purpose: people open customer order files on this page. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64YRGS50BM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-64YRGS50BM');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EU Duty Order Checker", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://sellprofittools.com/tools/eu-duty-order-checker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is this different from the EU Landed Cost Calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The landed cost calculator works out one parcel that you type in, including VAT. This checker reads a Shopify export and works out the duty and handling fee for every EU order at once."}}, {"@type": "Question", "name": "Why did my carrier charge more than €3?", "acceptedAnswer": {"@type": "Answer", "text": "The €3 duty is per customs item, not per parcel. Goods with different tariff codes count as separate items. Since 1 November 2026 a €2 handling fee is added per item. Carriers may also add their own service fee."}}, {"@type": "Question", "name": "Are my order files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser reads the files and does the sums. They are not sent to us. The page counts visits with Google Analytics, but no order data is included."}}, {"@type": "Question", "name": "What if my products have no HS code?", "acceptedAnswer": {"@type": "Answer", "text": "Each product without a code is counted as its own item, so the total may be too high. The page lists those products so you can add the codes in Shopify."}}]}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check all your EU orders at once. Load a Shopify orders export to see the €3 customs duty and €2 handling fee per order, and whether your carrier billed too much. Free.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a17);--ink:light-dark(#10211d,#e8f1ec);--soft:light-dark(#50635d,#a3b8b0);--line:light-dark(#cfdad5,#2b423b);--band:light-dark(#00463c,#003029);--lime:#e6f5c8;--coral:light-dark(#c8371f,#ff8a76);--bar:light-dark(#00463c,#9fd0a8);--bar2:#ff6f59;--field:light-dark(#fff,#13251f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.top{background:var(--band);color:#fff}
+h1,h2,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:19ch;text-wrap:balance}h2{font-size:26px;margin-bottom:8px}
+.crumb{margin:0 0 18px}.find{font:700 24px/1.25 "Inter Tight",Inter,sans-serif;color:var(--lime);margin-top:16px}
+p{max-width:68ch;margin:10px 0}.soft{color:var(--soft)}.top .soft{color:#cfe3da}
+.load{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
+.drop{display:block;border:2px dashed #8fbcae;border-radius:10px;padding:16px;cursor:pointer}.drop b{display:block}.drop.on{border-style:solid;border-color:var(--lime)}
+.drop input{display:block;width:100%;margin-top:10px;font:inherit;font-size:14px;color:inherit;min-height:44px}
+.drop:focus-within,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1px solid #4f8175;margin-top:28px;padding-top:20px}
+.big{font-size:32px;color:var(--lime);display:block}
+form,.row{display:flex;flex-wrap:wrap;gap:16px;align-items:end}label.f{display:grid;gap:4px;font-weight:600;font-size:15px}
+select,input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--soft);border-radius:8px;background:var(--field);color:var(--ink);max-width:100%}
+input[type=number]{width:130px}.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:0;background:var(--band);color:#fff;cursor:pointer}.top button{background:var(--lime);color:#00463c}
+.bars{display:grid;gap:12px;margin-top:18px}.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 74px;gap:12px;align-items:center}
+.bar i{display:flex;height:26px}.bar u{background:var(--bar)}.bar s{background:var(--bar2)}.bar b{text-align:right;font-variant-numeric:tabular-nums}.bar small{display:block;color:var(--soft);font-size:13px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:14px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.alt{border-top:1px solid var(--line)}.msg{font-weight:600}.bad{color:var(--coral)}.top .bad{color:#ffc2b7}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px}a{color:inherit}
+@media(max-width:600px){.bar{grid-template-columns:1fr auto;gap:4px 12px;padding-bottom:8px}.bar>span:nth-child(2){grid-row:2;grid-column:1/-1}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack td.n{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--soft)}}
+</style></head><body>
+<header class="band top"><div class="in">
+<p class="crumb"><a href="/">Sell Profit Tools</a> › EU Duty Order Checker</p>
+<h1>EU €3 duty checker for Shopify orders</h1>
+<p class="find" id="head" role="status"></p>
+<p class="soft" id="sub">See what the EU's €3 customs duty and €2 handling fee cost on each order.</p>
+<div class="load">
+<label class="drop" id="d1"><b>1. Shopify orders export (CSV)</b><span class="soft">Orders, then Export</span><input type="file" id="fo" accept=".csv,text/csv"></label>
+<label class="drop" id="d2"><b>2. Shopify inventory export (CSV)</b><span class="soft">Holds your HS codes. Products, Inventory, then Export</span><input type="file" id="fi" accept=".csv,text/csv"></label>
+</div>
+<p class="msg" id="msg" role="status"></p>
+<p class="soft">Your files are read in this browser and are not uploaded.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+<section class="band"><div class="in"><h2>Settings</h2>
+<form id="set"><label class="f" for="form">Customs form your carrier uses<select id="form"><option value="H7">H7, groups by 6-digit code</option><option value="H6">H6, groups by 8-digit code</option><option value="H1">H1, groups by 10-digit code and origin</option></select></label>
+<span id="rates" class="row"></span>
+<label class="ck"><input type="checkbox" id="vat"> My order prices include VAT</label></form>
+<p class="soft">Not sure about the form? Ask your carrier. H7 is the short form for parcels up to €150.</p></div></section>
+<section class="band alt"><div class="in"><h2>Orders that cost the most</h2><p class="soft" id="cap"></p><div class="bars" id="bars"></div>
+<p><button type="button" id="copy">Copy all orders as CSV</button> <span id="copied" role="status"></span></p></div></section>
+<section class="band alt"><div class="in"><h2>Check your carrier's bill</h2><p>The charge is per customs item, not per unit. Five identical T-shirts are one item. Enter what the carrier billed you for these orders, without VAT or the carrier's own service fees.</p>
+<div class="row"><label class="f" for="bill">Duty and handling fee billed, in EUR<input type="number" id="bill" min="0" step="0.01" inputmode="decimal"></label></div><p class="msg" id="billout" role="status"></p></div></section>
+<section class="band alt"><div class="in"><h2 id="mh">Products without an HS code</h2><p id="mp"></p><div class="scroll" id="miss"></div></div></section>
+<section class="band alt"><div class="in"><h2>What this covers</h2>
+<p>Consumer orders shipped into the 27 EU countries from outside the EU. The €3 duty applies to parcels up to €150, from 1 July 2026 to 1 July 2028. The €2 handling fee applies at any value since 1 November 2026. Orders above €150 also pay the normal tariff, which is not calculated here.</p>
+<details><summary>What it cannot know</summary><p>It treats each order as one parcel. It uses the order date, but customs uses the date of the declaration. It assumes goods with the same code are declared on one line; customs may split them if descriptions differ. Stock already inside the EU pays neither charge, so leave those orders out. Refunded orders are still counted, because the parcel may have been declared. This is an estimate, not customs advice.</p></details>
+<p class="soft">Rules checked 31 December 2026: <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments">European Commission on the €3 duty</a> and <a href="https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en">on the €2 handling fee</a>.</p></div></section>
+<section class="band alt"><div class="in"><h2>Questions</h2><details><summary>How is this different from the EU Landed Cost Calculator?</summary><p>The landed cost calculator works out one parcel that you type in, including VAT. This checker reads a Shopify export and works out the duty and handling fee for every EU order at once.</p></details><details><summary>Why did my carrier charge more than €3?</summary><p>The €3 duty is per customs item, not per parcel. Goods with different tariff codes count as separate items. Since 1 November 2026 a €2 handling fee is added per item. Carriers may also add their own service fee.</p></details><details><summary>Are my order files uploaded?</summary><p>No. Your browser reads the files and does the sums. They are not sent to us. The page counts visits with Google Analytics, but no order data is included.</p></details><details><summary>What if my products have no HS code?</summary><p>Each product without a code is counted as its own item, so the total may be too high. The page lists those products so you can add the codes in Shopify.</p></details><h2 style="margin-top:28px">Related calculators</h2><p><a href="/tools/eu-landed-cost-calculator/">EU Landed Cost Calculator</a> · <a href="/tools/uk-landed-cost-calculator/">UK Landed Cost Calculator</a> · <a href="/tools/usa-landed-cost-calculator/">USA Landed Cost Calculator</a> · <a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a> · <a href="/">All calculators</a></p><p class="soft">Shopify is a trademark of Shopify Inc. This tool is not made or approved by Shopify. <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></p></div></section>
+<script src="engine.js"></script><script src="sample.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>'€'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}),pl=(n,w)=>n.toLocaleString('en-GB')+' '+w+(n===1?'':'s');
+let st={orders:Duty.readOrders(SAMPLE.orders),codes:Duty.readCodes(SAMPLE.codes),sample:true,rates:{GBP:1.15},hasCodes:true},res;
+function draw(){
+  res=Duty.check(st.orders,st.codes,{form:$('form').value,rates:st.rates,vatIncluded:$('vat').checked});
+  const n=res.orders.length,s=res.skipped,need=res.currencies.filter(c=>c!=='EUR');
+  if($('rates').dataset.c!==need.join()){ $('rates').dataset.c=need.join(); $('rates').innerHTML=need.map(c=>`<label class="f" for="r${esc(c)}">1 ${esc(c)} in EUR<input type="number" id="r${esc(c)}" data-c="${esc(c)}" min="0" step="0.0001" value="${st.rates[c]||''}"></label>`).join(''); }
+  $('head').textContent=n?`EU charges took ${eur(res.total)} from ${pl(n,'order')}`:'No EU charges found in these orders';
+  $('sub').textContent=(st.sample?'Example shop. Load your own files to replace it. ':'')+(n?`That is ${(res.sales?res.total/res.sales*100:0).toFixed(1)}% of what those orders sold for.`:'No order here is charged yet.');
+  $('figs').innerHTML=[[eur(res.average),'average per EU order'],[eur(res.duty),'customs duty'],[eur(res.fee),'handling fee'],[res.items.toLocaleString('en-GB'),`customs items in ${pl(res.units,'unit')}`]].map(([a,b])=>`<div><span class="big">${a}</span>${b}</div>`).join('');
+  const m=[]; if(s.noRate)m.push(`${pl(s.noRate,'order')} left out: enter an exchange rate below.`); if(!st.hasCodes)m.push('No HS codes loaded, so every product counts as its own item. The real cost may be lower.');
+  const out=[[s.notEU,'outside the EU'],[s.cancelled,'cancelled'],[s.before,'before 1 July 2026'],[s.empty,'with nothing to ship']].filter(x=>x[0]); if(out.length)m.push('Not counted: '+out.map(x=>x.join(' ')).join(', ')+'.');
+  $('msg').textContent=m.join(' '); $('msg').className='msg';
+  const top=res.orders.slice(0,10),max=Math.max(1,...top.map(o=>o.total));
+  $('cap').textContent=n?`Top ${top.length} of ${n}. The first part of each bar is duty, the coral part is the handling fee.`+(res.over?` ${pl(res.over,'order')} above €150 also pay normal tariff.`:''):'';
+  $('bars').innerHTML=top.map(o=>`<div class="bar"><span>${esc(o.id)}<small>${esc(o.country)}, ${eur(o.value)}</small></span><span><i><u style="width:${o.duty/max*100}%"></u><s style="width:${o.fee/max*100}%"></s></i><small>${pl(o.items,'item')}: ${o.groups.map(g=>esc(g.names.join(' + '))).join('; ')}</small></span><b>${eur(o.total)}</b></div>`).join('');
+  const miss=Object.values(res.missing).sort((a,b)=>b.orders-a.orders),short=Object.values(res.short);
+  $('mh').textContent=miss.length?`${pl(miss.length,'product')} without an HS code`:'Every product has an HS code';
+  $('mp').textContent=(miss.length?'Each one is counted as a separate item, so the total may be too high. Ask your supplier or carrier for the code, then add it in Shopify.':'')+(short.length?` ${pl(short.length,'code')} are shorter than form ${$('form').value} needs: ${short.slice(0,5).map(x=>x.name+' ('+x.code+')').join(', ')}.`:'');
+  $('miss').innerHTML=miss.length?`<table class="stack"><thead><tr><th>Product</th><th>SKU</th><th class="n">EU orders</th></tr></thead><tbody>${miss.slice(0,50).map(x=>`<tr><td data-l="Product">${esc(x.name)}</td><td data-l="SKU">${esc(x.sku||'none')}</td><td class="n" data-l="EU orders">${x.orders}</td></tr>`).join('')}</tbody></table>${miss.length>50?`<p>${miss.length-50} more not shown.</p>`:''}`:'';
+  bill();
+}
+function bill(){ const b=parseFloat($('bill').value),o=$('billout'); o.className='msg';
+  if(!(b>=0)||!res.orders.length){o.textContent=res.orders.length?`Expected charge: ${eur(res.total)}. If it was charged per unit by mistake: ${eur(res.perUnit)}.`:'';return}
+  const d=b-res.total; if(d>0.005){o.className='msg bad';o.textContent=`Billed ${eur(d)} more than expected. Ask the carrier for the customs declaration and compare the number of lines.`+(Object.keys(res.missing).length?' Fill in the missing HS codes first, since they affect this figure.':'')}
+  else o.textContent=d<-0.005?`Billed ${eur(-d)} less than expected. Some orders may still be waiting for a bill, or were grouped into fewer lines.`:'The bill matches.'; }
+async function load(input,kind){ const f=input.files[0]; if(!f)return;
+  try{ const text=await f.text();
+    if(kind==='o'){const o=Duty.readOrders(text); if(st.sample)Object.assign(st,{codes:{},hasCodes:false,rates:{},sample:false}); st.orders=o; $('d1').classList.add('on'); if(window.gtag)gtag('event','own_orders_loaded')}
+    else{const c=Duty.readCodes(text); if(st.sample){$('msg').textContent='Codes loaded. Now load your orders export.';st.waiting=c;$('d2').classList.add('on');return} st.codes=c;st.hasCodes=true;$('d2').classList.add('on')}
+    if(st.waiting){st.codes=st.waiting;st.hasCodes=true;delete st.waiting}
+    $('bill').value=''; draw();
+  }catch(e){$('msg').textContent=e.message;$('msg').className='msg bad'} }
+$('fo').addEventListener('change',e=>load(e.target,'o'));$('fi').addEventListener('change',e=>load(e.target,'i'));
+$('set').addEventListener('submit',e=>e.preventDefault());$('form').addEventListener('change',draw);$('vat').addEventListener('change',draw);
+$('rates').addEventListener('input',e=>{st.rates[e.target.dataset.c]=parseFloat(e.target.value)||0;draw()});$('bill').addEventListener('input',bill);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(Duty.toCSV(res));$('copied').textContent='Copied. Paste it into a spreadsheet.'}catch{$('copied').textContent='Your browser blocked copying.'}});
+draw();
+}</script></body></html>
