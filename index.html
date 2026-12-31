@@ -888,7 +888,7 @@ var TOOLS = [
         :["good","Returns are under control: true profit is "+m(expected)+" per order, with headroom up to a "+pc(beRate)+" return rate."]};
   }},
 
-{ id:"adbreakeven", slug:"ad-break-even-roas-calculator", cat:"Ads & growth", name:"Ad Break-Even ROAS Visual",
+{ id:"adbreakeven", slug:"ad-break-even-roas-calculator", cat:"Ads & growth", name:"Ad Break-Even ROAS Calculator",
   desc:"Your break-even ROAS, max cost per order and max click price — visualised against what you pay now.",
   seoT:"Break-Even ROAS Calculator — Max CPA & CPC | Sell Profit Tools",
   seoD:"Calculate break-even ROAS, maximum cost per acquisition and maximum CPC from margin and conversion rate. Free ad break-even calculator.",
@@ -1085,7 +1085,172 @@ var TOOLS = [
       verdict: days<0?["bad","This deadline has passed for your profile. "+note+" Confirm your position with your accountant now — penalties may apply."]
         : v.ready>=80?["good","On track: "+num(days)+" days left and "+pc(v.ready,0)+" ready. "+note]
         :["warn",num(days)+" days left but only "+pc(v.ready,0)+" ready. Next steps: pick compliant software/platform, clean customer VAT data, and test one invoice end-to-end. "+note]};
+  }},
+{ id:"eulanded", slug:"eu-landed-cost-calculator", cat:"Import & shipping", name:"EU Landed Cost Calculator",
+  desc:"€3 duty per item up to €150, €2 handling fee and destination VAT — your true EU landed cost.",
+  seoT:"EU Landed Cost Calculator — €3 Duty + €2 Handling Fee | Sell Profit Tools",
+  seoD:"Free EU landed cost calculator for non-EU sellers: €3 customs duty per item on parcels up to €150, €2 Union handling fee per item, plus destination VAT.",
+  inputs:[
+    ["goods","Goods value — intrinsic value (€)","€",100,"Value of the goods in the parcel"],
+    ["shipping","Shipping in customs value (€)","€",0,"Shipping included in the customs value"],
+    ["lines","Items (tariff lines)","#",1,"Tariff-classification lines, not quantity"],
+    ["vat","Destination VAT rate","%",19,"e.g. Germany 19%, France 20%"],
+    ["dutyPct","Duty rate if goods over €150","%",0,"Normal duty rate above the €150 threshold"]
+  ],
+  formula:"Goods ≤ €150: duty = €3 × items · Goods > €150: duty = (goods + shipping) × duty %\nHandling = €2 × items · VAT = (goods + shipping + duty + handling) × VAT %",
+  faqs:[
+    ["What is the EU €3 customs duty?","From 1 July 2026 the EU removed the €150 duty exemption. Distance-sale consignments up to €150 intrinsic value pay a temporary flat €3 duty per item, scheduled until 1 July 2028."],
+    ["What is the €2 handling fee?","From 1 November 2026, €2 per item on distance sales from outside the EU, whatever the value, on top of the €3 duty where it applies."],
+    ["Per parcel or per item?","Per item = per tariff-classification line. Five identical T-shirts: one item. T-shirts plus a watch: two items."],
+    ["Is this customs or tax advice?","No — estimate only. Verify your case with a customs broker or tax adviser. Full version with IOSS and door-fee options is on the EU Landed Cost page."]
+  ],
+  calc:function(v){
+    var eur=function(n){return "€"+n.toFixed(2);};
+    var lines=Math.max(1,Math.round(v.lines||1));
+    var duty=v.goods<=150?3*lines:(v.goods+v.shipping)*v.dutyPct/100;
+    var handling=2*lines;
+    var vatBase=v.goods+v.shipping+duty+handling;
+    var vat=vatBase*v.vat/100;
+    var charges=duty+handling+vat;
+    var total=v.goods+v.shipping+charges;
+    return {head:[["Landed total",eur(total),true],["Total charges",eur(charges),charges<=v.goods*0.5]],
+      rows:[["Goods + shipping",eur(v.goods+v.shipping)],
+        ["Customs duty "+(v.goods<=150?"(€3 × "+lines+" item)":"(normal rate)"),eur(duty)],
+        ["Union handling fee (€2 × "+lines+")",eur(handling)],
+        ["VAT on "+eur(vatBase),eur(vat)],
+        ["Total charges",eur(charges),"total"],
+        ["Charges as % of goods value",pc(v.goods>0?charges/v.goods*100:0)],
+        ["Landed total",eur(total),"total"]],
+      verdict: v.goods>0&&charges/v.goods>0.5?["bad","Charges are over 50% of the goods value — low-value EU listings are hit hardest by the fixed €5 per item. Reprice or bundle before selling into the EU."]
+        : ["warn","Estimate only: IOSS changes where VAT is collected, not the amount here. The full EU page adds IOSS and the possible €8 France door fee."]};
+  }},
+
+{ id:"uklanded", slug:"uk-landed-cost-calculator", cat:"Import & shipping", name:"UK Landed Cost Calculator",
+  desc:"The £135 rule, customs duty over £135 and UK VAT — your true landed cost into Great Britain.",
+  seoT:"UK Landed Cost Calculator — £135 Rule, Duty & VAT | Sell Profit Tools",
+  seoD:"Free UK landed cost calculator: no customs duty at £135 or less with VAT at point of sale; duty plus import VAT over £135. Estimate before you reprice.",
+  inputs:[
+    ["goods","Goods value — whole consignment (£)","£",100,"Intrinsic value, excluding separately shown transport"],
+    ["shipping","Shipping + insurance (£)","£",10,"Postage and insurance, shown separately"],
+    ["dutyPct","Customs duty rate (over £135 only)","%",12,"Your UK Trade Tariff rate, e.g. clothing ≈12%"],
+    ["vat","UK VAT rate","%",20,"Standard 20%, reduced 5%, zero-rated 0%"],
+    ["handling","Carrier handling fee (£)","£",0,"Optional, as charged by your carrier"]
+  ],
+  formula:"Goods ≤ £135: duty = £0, VAT at point of sale on goods + shipping\nGoods > £135: duty = (goods + shipping) × duty % · Import VAT = (goods + shipping + duty) × VAT %",
+  faqs:[
+    ["What is the £135 rule?","Consignments to Great Britain worth £135 or less pay no customs duty (excise excepted) and UK VAT is charged at the point of sale by the seller or marketplace, not at the border."],
+    ["What happens over £135?","Duty at the UK Trade Tariff rate on goods + postage, packaging and insurance, plus import VAT on that total + duty, plus any carrier handling fee."],
+    ["Is Northern Ireland covered?","No — Northern Ireland has additional Windsor Framework rules. This estimate is for Great Britain."],
+    ["Is this customs or tax advice?","No — estimate only. Verify your commodity code, duty rate and VAT treatment with a customs broker or tax adviser."]
+  ],
+  calc:function(v){
+    var gbp=function(n){return "£"+n.toFixed(2);};
+    var low=v.goods<=135;
+    var customsValue=v.goods+v.shipping;
+    var duty=low?0:customsValue*v.dutyPct/100;
+    var vatBase=customsValue+duty;
+    var vat=vatBase*v.vat/100;
+    var charges=duty+vat+v.handling;
+    var total=v.goods+v.shipping+charges;
+    return {head:[["Landed total",gbp(total),true],["Total charges",gbp(charges),true]],
+      rows:[["Regime",low?"≤ £135 — no duty, VAT at point of sale":"> £135 — duty + import VAT at border"],
+        ["Goods + shipping",gbp(customsValue)],
+        ["Customs duty"+(low?" (relief applies)":" on "+gbp(customsValue)),gbp(duty)],
+        [(low?"UK VAT at point of sale":"Import VAT")+" on "+gbp(vatBase),gbp(vat)],
+        ["Carrier handling fee",gbp(v.handling)],
+        ["Total charges",gbp(charges),"total"],
+        ["Charges as % of goods value",pc(v.goods>0?charges/v.goods*100:0)],
+        ["Landed total",gbp(total),"total"]],
+      verdict: low?["good","Under the £135 threshold: no duty, and VAT is accounted for at checkout by you or your marketplace — make sure your price already includes it."]
+        : ["warn","Over £135: duty and import VAT are collected at the border unless postponed VAT accounting or a duty-paid arrangement applies. Estimate only — verify your tariff code."]};
+  }},
+
+{ id:"uslanded", slug:"usa-landed-cost-calculator", cat:"Import & shipping", name:"USA Landed Cost Calculator",
+  desc:"Base duty, Section 301/232 tariffs, MPF and HMF — no more $800 de minimis. True US landed cost.",
+  seoT:"USA Landed Cost Calculator — Duty, Section 301/232, MPF & HMF | Sell Profit Tools",
+  seoD:"Free USA landed cost calculator: base duty, Section 301 and 232 additional tariffs, MPF customs fee and ocean HMF, with landed cost per unit.",
+  inputs:[
+    ["goods","Goods value — customs value ($)","cur",10000,"Entered value of the goods"],
+    ["shipping","International shipping + insurance ($)","cur",800,"Freight and insurance for the shipment"],
+    ["units","Units in shipment","#",500,"For landed cost per unit"],
+    ["baseDuty","Base duty rate — Column 1 / MFN","%",0,"Your HTS base rate"],
+    ["s301","Section 301 additional duty","%",0,"China lists: 25% or 7.5% where they apply"],
+    ["s232","Section 232 additional duty","%",0,"Steel/aluminum/copper etc.: often 50% or 25%"],
+    ["otherDuty","Other additional duty","%",0,"Any other Chapter 99 additional duty"],
+    ["broker","Broker + other fees ($)","cur",0,"Optional estimate"]
+  ],
+  formula:"Duty = goods × (base + Section 301 + Section 232 + other) %\nMPF formal = 0.3464% of value (min $34.58, max $670.86) · HMF ocean = 0.125% of value",
+  faqs:[
+    ["Is the $800 de minimis exemption still available?","No for commercial shipments — suspended for all countries since 29 August 2025. Duty applies from the first dollar."],
+    ["What is MPF?","Merchandise Processing Fee: 0.3464% of entered value on formal entries, min $34.58 / max $670.86 per entry from 1 Oct 2026; $2.77 flat for automated informal entries. This homepage version assumes a formal ocean entry; the full USA page has entry-type and transport options."],
+    ["What is HMF?","Harbor Maintenance Fee: 0.125% of cargo value, ocean shipments only, no minimum or maximum."],
+    ["Is this customs or tax advice?","No — estimate only. Tariff actions change often; verify your HTS classification and current Chapter 99 notes with a customs broker before shipping."]
+  ],
+  calc:function(v){
+    var units=Math.max(1,Math.round(v.units||1));
+    var dutyBase=v.goods*v.baseDuty/100, duty301=v.goods*v.s301/100;
+    var duty232=v.goods*v.s232/100, dutyOther=v.goods*v.otherDuty/100;
+    var duty=dutyBase+duty301+duty232+dutyOther;
+    var mpf=Math.min(670.86,Math.max(34.58,v.goods*0.003464));
+    var hmf=v.goods*0.00125;
+    var charges=duty+mpf+hmf+v.broker;
+    var total=v.goods+v.shipping+charges;
+    return {head:[["Landed total",m(total),true],["Landed cost per unit",m(total/units),true]],
+      rows:[["Goods + shipping",m(v.goods+v.shipping)],
+        ["Base duty",m(dutyBase)],
+        ["Section 301 additional duty",m(duty301)],
+        ["Section 232 additional duty",m(duty232)],
+        ["Other additional duty",m(dutyOther)],
+        ["MPF customs fee (formal entry)",m(mpf)],
+        ["HMF harbor fee (ocean)",m(hmf)],
+        ["Broker / other fees",m(v.broker)],
+        ["Total charges",m(charges),"total"],
+        ["Charges as % of goods value",pc(v.goods>0?charges/v.goods*100:0)],
+        ["Landed total",m(total),"total"],
+        ["Landed cost per unit ("+units+" units)",m(total/units)]],
+      verdict: ["warn","Assumes a formal ocean entry and no $800 de minimis. The full USA page adds tariff presets, informal entry and air/truck (no HMF) options. Verify your HTS code before shipping."]};
+  }},
+
+{ id:"productlink", slug:"product-link-profit-calculator", cat:"Pricing & profit", name:"Product Link Profit Calculator",
+  desc:"Supplier cost + shipping vs selling price — net profit compared across Shopify, Amazon, eBay, Walmart and Etsy.",
+  seoT:"Product Link Profit Calculator — AliExpress to Shopify, Amazon, eBay, Etsy | Sell Profit Tools",
+  seoD:"Enter supplier cost and shipping from AliExpress, Alibaba, CJ or Zendrop and compare net profit, margin and break-even price across five platforms.",
+  inputs:[
+    ["cost","Product cost","cur",6.01,"From the supplier product page"],
+    ["ship","Shipping to customer","cur",4.69,"Supplier shipping per order"],
+    ["pack","Packaging / other per order","cur",0.50,"Packaging and other per-order costs"],
+    ["price","Selling price","cur",29.99,"Price the buyer pays"],
+    ["cac","Ad cost per order / CAC","cur",5,"Your real ad cost per order"],
+    ["ret","Return rate","%",5,"Expected returns as % of orders"]
+  ],
+  formula:"Net profit = price − cost − shipping − packaging − platform fee − CAC − return rate × (cost + shipping)\nFee presets (Dec 2026 estimates): Shopify 2.9%+$0.30 · Amazon 15% · eBay 13.6%+$0.40 · Walmart 15% · Etsy 9.5%+$0.45",
+  faqs:[
+    ["Does it fetch the price from my link automatically?","No — AliExpress, Alibaba, CJ and Zendrop usually block automatic fetching, and price depends on variant, quantity and destination. The full Product Link page detects the source platform from your link; cost and shipping are entered manually."],
+    ["Which fees are included?","Shopify ~2.9% + $0.30 payment, no commission. Amazon ~15% referral. eBay 13.6% + $0.40. Walmart 15% referral. Etsy 6.5% + ~3% + $0.25 + $0.20 listing. December 2026 estimates — verify in your seller account."],
+    ["What CAC should I use?","Your real ad cost per order. New Shopify stores often see $5–$15 CAC; marketplace organic sales can be near $0."],
+    ["Is this financial advice?","No — estimate only. Verify supplier price, shipping time, fees and return policy before ordering samples or listing."]
+  ],
+  calc:function(v){
+    var platforms=[
+      ["Shopify (own store)",2.9,0.30],["Amazon",15,0],["eBay",13.6,0.40],
+      ["Walmart",15,0],["Etsy",9.5,0.45]
+    ];
+    var fixed=v.cost+v.ship+v.pack+v.cac+(v.ret/100)*(v.cost+v.ship);
+    var rows=[],best=null;
+    platforms.forEach(function(p){
+      var fee=v.price*p[1]/100+p[2];
+      var net=v.price-fixed-fee;
+      var be=p[1]<100?(fixed+p[2])/(1-p[1]/100):0;
+      if(!best||net>best[1])best=[p[0],net];
+      rows.push([p[0]+" — net profit (margin "+pc(v.price>0?net/v.price*100:0)+", break-even "+m(be)+")",m(net)]);
+    });
+    rows.push(["Best platform on these numbers",best[0],"total"]);
+    return {head:[["Best net profit / order",m(best[1]),best[1]>=0],["Best platform",best[0],best[1]>=0]],
+      rows:rows,
+      verdict: best[1]<0?["bad","Every platform loses money at this price, cost and CAC. Raise the price, cut CAC, or find a cheaper supplier before listing."]
+        : ["warn","Best on fees alone is "+best[0]+", but Shopify needs paid traffic while marketplaces bring buyers. Fee presets are December 2026 estimates — the full page lets you edit each platform fee %."]};
   }}
+
 
 ];
 
@@ -1381,7 +1546,7 @@ if($("site-share"))wireCopyLinks($("site-share"));
 
 renderChips(); renderGrid(); renderCalc(); updateProductLink(); renderProductCheck();
 </script>
-<nav aria-label="All calculators" style="max-width:1100px;margin:32px auto;padding:20px;font:14px/1.9 system-ui,sans-serif"><strong>All free calculators:</strong><br><a href="/tools/ad-break-even-roas-calculator/">Ad Break Even Roas Calculator</a><a href="/tools/amazon-fba-fee-calculator/">Amazon Fba Fee Calculator</a><a href="/tools/break-even-calculator/">Break Even Calculator</a><a href="/tools/bundle-profit-calculator/">Bundle Profit Calculator</a><a href="/tools/daily-profit-goal-calculator/">Daily Profit Goal Calculator</a><a href="/tools/dimensional-weight-calculator/">Dimensional Weight Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/ebay-fee-calculator/">Ebay Fee Calculator</a><a href="/tools/etsy-fee-calculator/">Etsy Fee Calculator</a><a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a><a href="/tools/marketplace-fee-comparison/">Marketplace Fee Comparison</a><a href="/tools/price-psychology-tester/">Price Psychology Tester</a><a href="/tools/pricing-markup-calculator/">Pricing Markup Calculator</a><a href="/tools/product-winner-checker/">Product Winner Checker</a><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/profit-score-calculator/">Profit Score Calculator</a><a href="/tools/return-rate-calculator/">Return Rate Calculator</a><a href="/tools/roas-calculator/">Roas Calculator</a><a href="/tools/amazon-fba-fee-changes-2027-calculator/">Amazon FBA Fee Changes 2027 Calculator</a><a href="/tools/etsy-vs-payhip-gumroad-calculator/">Etsy vs Payhip vs Gumroad Calculator</a><a href="/tools/eu-e-invoicing-readiness-checker/">EU E-Invoicing Readiness Checker</a><a href="/tools/eu-landed-cost-calculator/">EU Landed Cost Calculator</a><a href="/tools/usa-landed-cost-calculator/">USA Landed Cost Calculator</a><a href="/tools/uk-landed-cost-calculator/">UK Landed Cost Calculator</a><a href="/tools/product-link-profit-calculator/">Product Link Profit Calculator</a><br><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>Bookmark this page (Ctrl+D / Cmd+D) to come back fast.</span></nav>
+<nav aria-label="All calculators" style="max-width:1100px;margin:32px auto;padding:20px;font:14px/1.9 system-ui,sans-serif"><strong>All free calculators:</strong><br><a href="/tools/ad-break-even-roas-calculator/">Ad Break Even Roas Calculator</a><a href="/tools/amazon-fba-fee-calculator/">Amazon Fba Fee Calculator</a><a href="/tools/break-even-calculator/">Break Even Calculator</a><a href="/tools/bundle-profit-calculator/">Bundle Profit Calculator</a><a href="/tools/daily-profit-goal-calculator/">Daily Profit Goal Calculator</a><a href="/tools/dimensional-weight-calculator/">Dimensional Weight Calculator</a><a href="/tools/discount-calculator/">Discount Calculator</a><a href="/tools/ebay-fee-calculator/">Ebay Fee Calculator</a><a href="/tools/etsy-fee-calculator/">Etsy Fee Calculator</a><a href="/tools/import-landed-cost-calculator/">Import Landed Cost Calculator</a><a href="/tools/marketplace-fee-comparison/">Marketplace Fee Comparison</a><a href="/tools/price-psychology-tester/">Price Psychology Tester</a><a href="/tools/pricing-markup-calculator/">Pricing Markup Calculator</a><a href="/tools/product-winner-checker/">Product Winner Checker</a><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a><a href="/tools/profit-score-calculator/">Profit Score Calculator</a><a href="/tools/return-rate-calculator/">Return Rate Calculator</a><a href="/tools/roas-calculator/">Roas Calculator</a><a href="/tools/amazon-fba-fee-changes-2027-calculator/">Amazon FBA Fee Changes 2027 Calculator</a><a href="/tools/etsy-vs-payhip-gumroad-calculator/">Etsy vs Payhip vs Gumroad Calculator</a><a href="/tools/eu-e-invoicing-readiness-checker/">EU E-Invoicing Readiness Checker</a><a href="/tools/eu-duty-order-checker/">EU Duty Order Checker</a><a href="/tools/eu-landed-cost-calculator/">EU Landed Cost Calculator</a><a href="/tools/usa-landed-cost-calculator/">USA Landed Cost Calculator</a><a href="/tools/uk-landed-cost-calculator/">UK Landed Cost Calculator</a><a href="/tools/product-link-profit-calculator/">Product Link Profit Calculator</a><br><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <span>Bookmark this page (Ctrl+D / Cmd+D) to come back fast.</span></nav>
 <script>(function(){try{var k="spt:visits",n=(parseInt(localStorage.getItem(k)||"0",10)+1);localStorage.setItem(k,String(n));localStorage.setItem("spt:last",location.pathname);if(n===3){var d=document.createElement("div");d.textContent="Tip: bookmark Sell Profit Tools (Ctrl+D) — your calculators will be one tap away next time.";d.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:99;background:#0c2233;color:#fff;padding:14px 16px;border-radius:12px;font:600 14px system-ui;box-shadow:0 10px 30px rgba(0,0,0,.3)";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},9000);}}catch(e){}})();</script>
 </body>
 </html>
